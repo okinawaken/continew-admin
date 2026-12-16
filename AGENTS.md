@@ -22,7 +22,7 @@
 
 ContiNew Admin（Continue New Admin）是基于 ContiNew Starter 构建的多租户中后台管理系统框架，前后端分离：本仓库为后端（Spring Boot 3.5 / Java 17 的 Maven 多模块工程），前端为独立仓库 `continew-admin-ui`（Vue3 & Arco Design & TS & Vite）。**这是一个可运行的应用项目**（启动类 `top.continew.admin.ContiNewAdminApplication`，位于 continew-server 模块，默认 dev 环境端口 8000），而非类库。
 
-**当前版本**：4.2.0-SNAPSHOT（`${revision}` 统一管理） | **主分支**：`dev` | **Java**：JDK 17 | **构建**：Maven 3.9.16（`./mvnw`，Windows 为 `mvnw.cmd`）
+**当前版本**：4.2.0（`${revision}` 统一管理） | **主分支**：`main` | **Java**：JDK 17 | **构建**：Maven 3.9.16（`./mvnw`，Windows 为 `mvnw.cmd`）
 
 ## 核心架构
 
@@ -32,7 +32,7 @@ Maven 多模块工程，根 `pom.xml` 用 `flatten-maven-plugin` 统一 `${revis
 |:-----|:-----|
 | `continew-server` | 打包部署入口（启动类 + 通用 controller + Liquibase + 配置文件） |
 | `continew-system` | 核心业务：auth（系统认证）、system（部门/角色/用户/菜单/字典/文件/公告/系统配置等） |
-| `continew-common` | 公共基类、工具、配置（CRUD/MyBatis/Websocket/Doc/Excel/Exception） |
+| `continew-common` | 公共基类、工具、配置（CRUD/MyBatis/Doc/Excel/Exception） |
 | `continew-plugin` | 独立可插拔插件：open（能力开放 AK/SK）、tenant（多租户 SaaS）、schedule（任务调度）、generator（代码生成器） |
 | `continew-extension` | 可独立部署的扩展服务（continew-extension-schedule-server 为 Snail Job 服务端，可选） |
 
@@ -46,7 +46,7 @@ Maven 多模块工程，根 `pom.xml` 用 `flatten-maven-plugin` 统一 `${revis
 - **缓存**：JetCache 二级缓存（Caffeine + Redisson），`broadcastChannel` 开启多 JVM 本地缓存失效广播。
 - **ID 生成**：CosID 雪花算法（`COSID`），租户编码生成器前缀 `T`。
 - **全局响应**：Graceful Response 统一封装，响应类 `top.continew.starter.web.model.R`。
-- **任务调度**：`continew-plugin-schedule` 通过 OpenAPI 对接 Snail Job 服务端，`snail-job.enabled: false` 默认关闭。
+- **任务调度**：`continew-plugin-schedule` 通过 OpenAPI 对接 Snail Job 服务端，`snail-job.enabled` 在 dev 为 `false`（默认关闭）、prod 为 `true`。
 
 ### 分层目录约定
 
@@ -92,8 +92,8 @@ Maven 多模块工程，根 `pom.xml` 用 `flatten-maven-plugin` 统一 `${revis
 
 运行时配置通过环境变量注入，配置文件位于 `continew-server/src/main/resources/config/`（application.yml 通用，application-dev.yml / application-prod.yml 分环境）。
 
-- **非凭据项**（dev/prod 均有默认值）：`MYSQL_HOST`、`MYSQL_PORT`、`MYSQL_ROOT_USER`、`MYSQL_DATABASE`；`REDIS_HOST`、`REDIS_PORT`、`REDIS_DATABASE`。
-- **凭据项**：dev 保留弱默认值便于本地启动；**prod 无默认值、必须注入，缺失即启动失败**——`MYSQL_ROOT_PASSWORD`（数据库密码）、`REDIS_PASSWORD`（Redis 密码，无密码时可置空）、`FIELD_ENCRYPT_PASSWORD`（字段加密 AES 密钥）、`FIELD_ENCRYPT_PUBLIC_KEY` / `FIELD_ENCRYPT_PRIVATE_KEY`（字段加密 RSA 密钥对）；`SCHEDULE_PASSWORD`、`SCHEDULE_TOKEN`（Snail Job 控制台密码与接入组 token，仅启用调度时需要，prod 默认 `snail-job.enabled: true`）。
+- **非凭据项**（dev/prod 均有默认值）：`MYSQL_HOST`、`MYSQL_PORT`、`MYSQL_ROOT_USER`、`MYSQL_DATABASE`；`REDIS_HOST`、`REDIS_PORT`、`REDIS_DATABASE`；`SCHEDULE_HOST`、`SCHEDULE_PORT`、`SCHEDULE_USERNAME`、`SCHEDULE_NAMESPACE`、`SCHEDULE_GROUP`；`JUSTAUTH_*`（默认空，启用第三方登录时按平台注入）。
+- **凭据项**：**prod 一律无默认值、必须注入，缺失即启动失败**：`MYSQL_ROOT_PASSWORD`（数据库密码）、`REDIS_PASSWORD`（Redis 密码，无密码时可置空）、`ACCESS_TOKEN_JWT_SECRET`（Access Token JWT 密钥）、`REFRESH_TOKEN_SECRET`（Refresh Token 签名密钥，禁止与前者复用）、`FIELD_ENCRYPT_PASSWORD`（字段加密 AES 密钥）、`FIELD_ENCRYPT_PUBLIC_KEY` / `FIELD_ENCRYPT_PRIVATE_KEY`（字段加密 RSA 密钥对）；`SCHEDULE_PASSWORD`、`SCHEDULE_TOKEN`（Snail Job 控制台密码与接入组 token，prod 默认 `snail-job.enabled: true`，启用调度时必填）。dev 的 `MYSQL_ROOT_PASSWORD` 与 `REDIS_PASSWORD` 同样没有默认值，本地启动需自行注入；其余凭据在 dev 配置文件中有固定示例值（`ACCESS_TOKEN_JWT_SECRET`、`REFRESH_TOKEN_SECRET` 由 `application-dev.yml` 覆盖，`FIELD_ENCRYPT_*` 直接写示例密钥，`SCHEDULE_PASSWORD`、`SCHEDULE_TOKEN` 带示例默认值）。
 
 ### 提交前门禁（必须通过）
 
@@ -103,7 +103,7 @@ Maven 多模块工程，根 `pom.xml` 用 `flatten-maven-plugin` 统一 `${revis
 2. 若被 Spotless 拦截，执行 `./mvnw spotless:apply` 自动修复，然后再执行一次 `./mvnw verify` 确认通过。
 3. 全部门禁与单元测试通过后才能提交。
 
-> **无需跑门禁**：四道静态门禁与单元测试只作用于 Java 源码与 POM。仅改文档（`*.md`）、运行时配置（`application*.yml`、`*.properties`）、CI workflow 或脚本时，不触发任何门禁，可直接提交，无需执行 `./mvnw verify`。
+> **无需跑门禁**：四道静态门禁与单元测试只作用于 Java 源码与 POM。仅改文档（`*.md`）、运行时配置（`application*.yml`、`*.properties`）或脚本时，不触发任何门禁，可直接提交，无需执行 `./mvnw verify`。
 
 构建过程**不会修改任何源码文件**；`spotless:apply` 是唯一会修改源码的命令。不要用 IDE 格式化或 `git diff --check` 替代 Spotless 门禁——IDE 格式化引擎是另一套实现，可能放行项目格式化器拒绝的代码。
 
@@ -129,7 +129,7 @@ Maven 多模块工程，根 `pom.xml` 用 `flatten-maven-plugin` 统一 `${revis
 | import 顺序 | 静态导入置顶，第三方组居中，JDK 平台组（java/javax/jakarta）收尾；组内按字典序（不含尾部分隔符比较，短前缀在前）、组间空行分隔（`CustomImportOrder` 强制，Spotless 不做排序） |
 | 大括号 | `if/else/for/while/do-while` 必须加大括号（`NeedBraces`） |
 | 空行 | 连续空行最多保留 1 行（`EmptyLineSeparator`） |
-| 类注释 | 必须包含 `@author` 与 `@since` 标签；公共方法需有 Javadoc |
+| 类注释 | 必须包含 `@author` 与 `@since` 标签（`@author` 由 `JavadocType` 强制，`@since` 为约定）；公共方法需有 Javadoc |
 | @since 取值 | 标注**当前形态首次发布的版本**（如 `@since 3.3.0`），禁止日期；新类取当前开发版本（如 `4.2.0`）；类发布后新增的 public/protected 方法在方法 Javadoc 补方法级 `@since`（存量不补，private 不标）；迁移或删除后重加的类按"宁新勿旧"取最新形态的版本 |
 | @author 署名 | 类级必填：创建者一行在前，实质贡献者（新功能/核心重构/关键修复）按贡献顺序追加；**方法级禁止**（第三方改编代码的来源署名除外，如 Hutool 的 `Looly`/`looly`，保留以示出处）；AI 辅助创建或重写的类，`@author` 仍署**使用该 AI 的用户**（提交作者本人），AI 辅助信息只体现在 commit trailer `Assisted-by`，不进入源码署名 |
 | 重载方法 | 同一组重载必须相邻声明（`OverloadMethodsDeclarationOrder`） |
@@ -139,11 +139,11 @@ Maven 多模块工程，根 `pom.xml` 用 `flatten-maven-plugin` 统一 `${revis
 
 ### Lombok 约定
 
-`lombok.config` 全局配置：继承场景自动应用 `@EqualsAndHashCode(callSuper = true)` 和 `@ToString(callSuper = true)`；**禁用** `@val`、`@Log4j`、`@Log4j2`（报 ERROR），日志统一用 `@Slf4j`。
+`lombok.config` 全局配置：继承场景自动应用 `@EqualsAndHashCode(callSuper = true)` 和 `@ToString(callSuper = true)`；日志统一用 `@Slf4j`。
 
 ## PR 约定
 
-所有 PR 必须提交到 `dev` 分支（新功能与功能优化）；维护分支 `x.x.x` 仅接受 bug 修复。请基于目标分支创建特性分支（如 `feat/new-feature`），不要直接修改源分支。
+所有 PR 必须提交到 `main` 分支。请基于目标分支创建特性分支（如 `feat/new-feature`），不要直接修改源分支。
 
 **提交格式**：[Conventional Commits（约定式提交）1.0.0](https://www.conventionalcommits.org/zh-hans/v1.0.0/)规范，`<类型>[可选作用域]: <描述>`，破坏性变更在类型或作用域后追加 `!`，如 `feat(system): 新增 xxx`、`feat!:`。
 
@@ -166,7 +166,7 @@ Maven 多模块工程，根 `pom.xml` 用 `flatten-maven-plugin` 统一 `${revis
 - **「介绍」分组置顶**：`index.mdx`（快速开始，icon Rocket）+ `configuration.mdx`（配置说明，icon Settings），两页带 icon，构成学习路径前两步。
 - **双视角叙事路径**：`manual/`（功能手册，面向**使用者**讲「怎么用」）+ `development/`（开发指南，面向**二开者**讲「怎么扩展」，含项目结构 structure）+ `reference/`（环境变量/常见问题）。
 - **功能手册与开发指南分家**：同一能力（如数据权限、多租户）分两篇——`manual/` 讲页面操作与配置，`development/` 讲源码扩展点，互不重复。
-- **Root Folder**：`docs/meta.json` 标 `root: true`，构成官网侧边栏顶部的项目切换器；每个目录含 `meta.json` 声明页面顺序。
+- **Root Folder**：`docs/meta.json` 通过 `pages` 中的 `---分组---` 与 `...目录` 声明顶部分组（介绍 / 开发指南 / 功能手册 / 参考）与页面顺序，构成官网侧边栏顶部的项目切换器；每个目录含 `meta.json` 声明页面顺序。
 
 ### frontmatter 与命名
 
@@ -177,7 +177,7 @@ Maven 多模块工程，根 `pom.xml` 用 `flatten-maven-plugin` 统一 `${revis
 
 - **事实源优先级**：admin 源码（类名/默认值/枚举/表结构/报错串）> continew-starter 源码 > 上游官方文档。类名、配置键、默认值、URL 前缀、权限码必须以源码为准；示例场景去业务化（不贴演示站业务数据）。
 - **配置项归 starter，配置值归 admin**：框架级配置项（`continew-starter.*`）的定义以 ContiNew Starter 文档为准；admin 文档只写 admin 给这些键填的具体值与环境变量注入方式。
-- 版本号给**具体值**（如 4.2.0-SNAPSHOT、ContiNew Starter 2.17.0）。
+- 版本号给**具体值**（如 4.2.0、ContiNew Starter 2.17.0）。
 - **文档-代码同步**：修改某功能代码（尤其接口、配置、行为）时，**必须在同一 PR 中同步更新对应文档**；纯文档改动无需跑 `./mvnw verify` 门禁。
 
 ### 写作风格（活人感 · 硬禁令）
