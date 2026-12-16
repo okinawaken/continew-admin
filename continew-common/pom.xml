@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xmlns="http://maven.apache.org/POM/4.0.0"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <parent>
         <groupId>top.continew.admin</groupId>
@@ -10,7 +10,6 @@
     </parent>
 
     <artifactId>continew-common</artifactId>
-    <packaging>jar</packaging>
 
     <name>${project.artifactId}</name>
     <description>公共模块（存放公共工具类，公共配置等）</description>
@@ -21,12 +20,14 @@
             <groupId>me.ahoo.cosid</groupId>
             <artifactId>cosid-spring-boot-starter</artifactId>
         </dependency>
+
+        <!-- CosId Redis 集成 -->
         <dependency>
             <groupId>me.ahoo.cosid</groupId>
             <artifactId>cosid-spring-redis</artifactId>
         </dependency>
 
-        <!-- Amazon S3 2.x version （Amazon Simple Storage Service，亚马逊简单存储服务，通用存储协议 S3，兼容主流云厂商对象存储） -->
+        <!-- Amazon S3 2.x version（Amazon Simple Storage Service，亚马逊简单存储服务，通用存储协议 S3，兼容主流云厂商对象存储） -->
         <dependency>
             <groupId>software.amazon.awssdk</groupId>
             <artifactId>s3</artifactId>
@@ -85,11 +86,13 @@
                 </exclusion>
             </exclusions>
         </dependency>
+
         <!-- API 接口参数签名 -->
         <dependency>
             <groupId>cn.dev33</groupId>
             <artifactId>sa-token-sign</artifactId>
         </dependency>
+
         <!-- NextDoc4j - SaToken 权限展示插件 -->
         <dependency>
             <groupId>top.nextdoc4j</groupId>
@@ -119,6 +122,7 @@
             <groupId>top.continew.starter</groupId>
             <artifactId>continew-starter-encrypt-field</artifactId>
         </dependency>
+
         <!-- ContiNew Starter 加密模块 - 密码编码器 -->
         <dependency>
             <groupId>top.continew.starter</groupId>

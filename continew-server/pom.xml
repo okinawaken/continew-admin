@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xmlns="http://maven.apache.org/POM/4.0.0"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <parent>
         <groupId>top.continew.admin</groupId>
@@ -10,7 +10,6 @@
     </parent>
 
     <artifactId>continew-server</artifactId>
-    <packaging>jar</packaging>
 
     <name>${project.artifactId}</name>
     <description>API 及打包部署模块</description>
@@ -125,6 +124,7 @@
             </properties>
             <build>
                 <plugins>
+                    <!-- 打包应用 jar -->
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-jar-plugin</artifactId>
@@ -146,13 +146,14 @@
                                     <useUniqueVersions>false</useUniqueVersions>
                                 </manifest>
                                 <manifestEntries>
-                                    <!--为 MANIFEST.MF 中的 Class-Path 加入配置文件目录前缀 -->
+                                    <!-- 为 MANIFEST.MF 中的 Class-Path 加入配置文件目录前缀 -->
                                     <Class-Path>../${config-path}</Class-Path>
                                 </manifestEntries>
                             </archive>
                             <outputDirectory>${project.build.directory}/app/${bin-path}</outputDirectory>
                         </configuration>
                     </plugin>
+
                     <!-- 拷贝依赖 jar -->
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
@@ -170,6 +171,7 @@
                             </execution>
                         </executions>
                     </plugin>
+
                     <!-- 拷贝配置文件 -->
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
