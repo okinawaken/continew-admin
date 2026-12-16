@@ -19,7 +19,7 @@ icon: Hammer
 
 ## 第 1 步：建表
 
-业务表遵循公共字段约定（`id`、`create_user`、`create_time`、`update_user`、`update_time`、`deleted`），实体继承 `BaseDO` 后这些字段自动填充。在目标库执行：
+业务表遵循公共字段约定（`id`、`create_user`、`create_time`、`update_user`、`update_time`、`deleted`），实体继承 `BaseDO` 后这些字段自动映射，其中 `create_user`、`create_time`、`update_user`、`update_time` 由 `MyBatisPlusMetaObjectHandler` 填充，`id` 由 `ASSIGN_ID` 生成，`deleted` 走逻辑删除配置。在目标库执行：
 
 ```sql
 CREATE TABLE IF NOT EXISTS `sys_post` (
@@ -71,7 +71,7 @@ CREATE TABLE IF NOT EXISTS `sys_post` (
 </Step>
 <Step>
 
-把产物放到正确位置。后端文件按配置的模块与包名落位（如放进 `continew-system` 的对应子包）；前端 `api.ts` 放 `src/apis/<模块>/` 并在聚合出口透传，页面放 `src/views/<模块>/post/`。新生成的页面组件路径形如 `post/index`，后续配菜单要用。
+把产物放到正确位置。后端文件按配置的模块与包名落位（如放进 `continew-system` 的对应子包）；前端接口文件 `post.ts` 放 `src/apis/<模块>/` 并在聚合出口透传，页面放 `src/views/<模块>/post/`。新生成的页面组件路径形如 `system/post/index`（`${apiModuleName}/${apiName}/index`），后续配菜单要用。
 
 </Step>
 </Steps>
@@ -85,7 +85,7 @@ CREATE TABLE IF NOT EXISTS `sys_post` (
 <Steps>
 <Step>
 
-执行生成的菜单 SQL（或手工在「系统管理 → 菜单管理」录入）：一条目录/菜单记录（组件路径填 `post/index`，规则见菜单管理），若干按钮记录（`permission` 填 `system:post:create` 这类权限码，与后端自动生成的保持一致）。
+执行生成的菜单 SQL（或手工在「系统管理 → 菜单管理」录入）：一条目录/菜单记录（组件路径填 `system/post/index`，规则见菜单管理），若干按钮记录（`permission` 填 `system:post:create` 这类权限码，与后端自动生成的保持一致）。
 
 </Step>
 <Step>

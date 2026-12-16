@@ -24,7 +24,7 @@ CRUD 接口的权限码由 `BaseController.preHandle` 按 API 类型自动生成
 
 | 字段 | 说明 |
 |:-----|:-----|
-| `username` | 用户名，登录账号，唯一（与 `deleted` 组成联合唯一索引） |
+| `username` | 用户名，登录账号，唯一（与 `deleted`、`tenant_id` 组成联合唯一索引，按租户唯一） |
 | `nickname` | 昵称，页面展示名 |
 | `password` | 密码，BCrypt 加密存储，前缀 `{bcrypt}` |
 | `gender` | 性别（0：未知；1：男；2：女） |
@@ -55,7 +55,7 @@ CRUD 接口的权限码由 `BaseController.preHandle` 按 API 类型自动生成
 
 ## 重置密码
 
-管理员通过 `PATCH /system/user/{id}/password` 重置指定用户的登录密码。新密码同样经 RSA 加密传输，重置后用户的 `pwd_reset_time` 刷新，历史密码写入 `sys_user_password_history` 表，受「系统配置 -> 密码配置」中历史密码重复校验次数约束。
+管理员通过 `PATCH /system/user/{id}/password` 重置指定用户的登录密码。新密码同样经 RSA 加密传输，重置后用户的 `pwd_reset_time` 刷新并强制踢下线，不写入 `sys_user_password_history`。用户自助修改密码走 `UserServiceImpl.updatePassword`，会校验「系统配置 -> 安全配置」中的历史密码重复校验次数并写入历史表。
 
 ## 分配角色
 
@@ -67,4 +67,4 @@ CRUD 接口的权限码由 `BaseController.preHandle` 按 API 类型自动生成
 
 ## 密码策略联动
 
-用户的密码行为受「系统配置 -> 密码配置」分组控制，包括错误锁定阈值（`PASSWORD_ERROR_LOCK_COUNT`，默认 5 次）、锁定时长（`PASSWORD_ERROR_LOCK_MINUTES`，默认 5 分钟）、密码有效期（`PASSWORD_EXPIRATION_DAYS`）、历史密码重复校验（`PASSWORD_REPETITION_TIMES`，默认 3 次）与最小长度（`PASSWORD_MIN_LENGTH`，默认 8）。密码过期后登录会被强制跳转到修改密码页。配置项详见[系统配置](./option)。
+用户的密码行为受「系统配置 -> 安全配置」分组控制，包括错误锁定阈值（`PASSWORD_ERROR_LOCK_COUNT`，默认 5 次）、锁定时长（`PASSWORD_ERROR_LOCK_MINUTES`，默认 5 分钟）、密码有效期（`PASSWORD_EXPIRATION_DAYS`）、历史密码重复校验（`PASSWORD_REPETITION_TIMES`，默认 3 次）与最小长度（`PASSWORD_MIN_LENGTH`，默认 8）。密码过期后登录会被强制跳转到修改密码页。配置项详见[系统配置](./option)。

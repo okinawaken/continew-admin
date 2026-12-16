@@ -28,7 +28,7 @@ description: 代码生成器读取数据表元数据，按 15 个 FreeMarker 模
 
 ## 字段配置
 
-列表页选择一张表后进入「配置」，后端经 `GET /code/generator/field/{tableName}` 读取表字段元数据并落库为 `FieldConfigDO`（`gen_field_config` 表），逐项可调整。
+列表页选择一张表后进入「配置」，后端经 `GET /code/generator/field/{tableName}` 读取 `gen_field_config` 中已保存的字段配置，缺失时按表结构计算 `FieldConfigDO` 列表返回，逐项可调整；保存配置时由 `POST /code/generator/config/{tableName}` 落库。
 
 - 基本：字段名（列名自动转驼峰）、Java 类型、注释、排序、是否必填；
 - 展示：是否出现在列表、表单、查询区；

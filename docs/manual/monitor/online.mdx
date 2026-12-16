@@ -32,5 +32,5 @@ description: 在线用户页面展示当前全部有效登录会话，支持按�
 撤销的粒度是整个会话。`SessionInvalidationService.revokeSession` 删除会话记录后，该设备持有的全部 Access Token 与 Refresh Token 立即失效，用户下一次请求会被引导重新登录。
 
 <Callout type="info">
-修改用户密码、禁用用户、调整角色等业务操作也会触发同一会话失效机制（`invalidateUser`），用户需要重新认证才能继续操作。
+修改用户密码、重置密码、禁用用户等业务操作会触发同一会话失效机制（`invalidateUser`），用户需要重新认证才能继续操作。调整角色或角色功能权限只刷新在线用户的权限与角色上下文（`updateUserContext`），不会使会话失效。
 </Callout>

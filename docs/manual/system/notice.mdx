@@ -44,7 +44,7 @@ description: 公告的草稿、定时发布与状态流转，以及系统消息�
 <Steps>
   <Step>保存为草稿（`status = 1`），内容可反复编辑，不对用户可见。</Step>
   <Step>发布时若不定时，状态直接置为已发布（`status = 3`），按勾选的通知方式触达；勾选定时（`is_timing = true`）则置为待发布（`status = 2`），到达 `publish_time` 后发布。</Step>
-  <Step>已发布公告不允许再改状态与定时标记，仅可修改内容或删除。</Step>
+  <Step>已发布公告不允许修改状态、定时标记、通知范围、通知用户与通知方式，仅可修改标题、类型、置顶等内容字段或删除。</Step>
 </Steps>
 
 <Callout type="info">

@@ -7,7 +7,7 @@ description: 用 @CrudRequestMapping 与 BaseController 跑通一个资源的增
 
 ## 工作原理
 
-`@CrudRequestMapping`（`top.continew.starter.extension.crud` 包）声明在控制器类上，`value` 是资源路径，`api` 是要开放的 API 类型数组，默认开放 `{PAGE, GET, CREATE, UPDATE, BATCH_DELETE, EXPORT, DICT}`。框架在启动时把声明的 API 逐一注册为 Spring MVC 端点，路径规则固定。
+`@CrudRequestMapping`（`top.continew.starter.extension.crud.annotation` 包）声明在控制器类上，`value` 是资源路径，`api` 是要开放的 API 类型数组，默认开放 `{PAGE, GET, CREATE, UPDATE, BATCH_DELETE, EXPORT, DICT}`。框架在启动时把声明的 API 逐一注册为 Spring MVC 端点，路径规则固定。
 
 | API 类型 | 方法与路径（以 `/biz/goods` 为例） | 说明 |
 |:---------|:-----------|:-----|

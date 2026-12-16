@@ -34,7 +34,7 @@ CREATE DATABASE continew_admin DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_gen
 <Steps>
 <Step>
 
-克隆后端仓库。正式做业务开发建议使用最新稳定版 tag；想跟进未发布能力再用 dev 分支。
+克隆后端仓库。正式做业务开发建议使用最新稳定版 tag；想跟进未发布能力再用 `main` 分支。
 
 ```bash
 git clone <后端仓库地址>
@@ -43,7 +43,7 @@ git clone <后端仓库地址>
 </Step>
 <Step>
 
-核对连接配置。开发环境配置在 `continew-server/src/main/resources/config/application-dev.yml`，数据源默认连 `192.168.124.200` 的 30000 端口 `continew_admin` 库（账号 `root`，密码需通过 `MYSQL_ROOT_PASSWORD` 注入），Redis 默认连 `192.168.124.200` 的 30001 端口（无密码）。与你的环境不一致时，用环境变量覆盖，不要直接改配置文件后再误提交：
+核对连接配置。开发环境配置在 `continew-server/src/main/resources/config/application-dev.yml`，数据源默认连 `192.168.124.200` 的 30000 端口 `continew_admin` 库（账号 `root`，密码需通过 `MYSQL_ROOT_PASSWORD` 注入），Redis 默认连 `192.168.124.200` 的 30001 端口（密码通过 `REDIS_PASSWORD` 注入，无密码时置空）。与你的环境不一致时，用环境变量覆盖，不要直接改配置文件后再误提交：
 
 | 环境变量 | 默认值 | 说明 |
 |:---------|:-------|:-----|

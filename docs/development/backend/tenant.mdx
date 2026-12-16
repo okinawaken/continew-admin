@@ -1,6 +1,6 @@
 ---
 title: 多租户接入
-description: 新业务表如何加 tenant_id 字段并继承 TenantBaseDO 纳入行级租户隔离，以及 ignore-tables 白名单的使用边界。
+description: 新业务表如何加 tenant_id 字段纳入行级租户隔离，以及 ignore-tables 白名单的使用边界。
 ---
 
 多租户由 `continew-plugin-tenant` 插件与 ContiNew Starter 的 `continew-starter-extension-tenant-mp` 共同实现，隔离级别为 `LINE`（行级隔离）：每个请求解析出当前租户 ID，MyBatis-Plus 租户拦截器给 SQL 自动追加 `tenant_id = ?` 条件，插入时自动回填。`application.yml` 的 `continew-starter.tenant.enabled` 默认 `true`，`default-tenant-id` 为 `0`（超级管理员所在租户）。
@@ -38,7 +38,7 @@ ALTER TABLE `sys_user`
 </Step>
 <Step>
 
-实体继承 `TenantBaseDO`。它自带 `tenantId` 字段（在 `BaseDO` 公共字段之上），插入时由租户拦截器回填当前租户 ID。
+实体可选继承 `TenantBaseDO`。它在 `BaseDO` 公共字段之上自带 `tenantId` 字段；行级隔离按表名生效，不要求实体必须继承它，插入回填由租户拦截器在 SQL 层完成，与实体是否声明 `tenantId` 字段无关。
 
 ```java
 @Data
@@ -74,7 +74,7 @@ Liquibase 脚本放进 `continew-server` 的 `db/changelog/mysql` 目录，与�
 | 租户自身 | `tenant`、`tenant_package`、`tenant_package_menu` |
 | 代码生成 | `gen_config`、`gen_field_config` |
 | 全局配置 | `sys_menu`、`sys_dict`、`sys_dict_item`、`sys_option`、`sys_storage`、`sys_sms_config`、`sys_sms_log`、`sys_client` |
-| 能力开放 | `sys_app`（注：`sys_app` 实体含 `tenant_id` 但在白名单中，由插件自行控制租户语义） |
+| 能力开放 | `sys_app`（注：表含 `tenant_id` 列但在白名单中，由插件自行控制租户语义） |
 
 判断标准只有一条：这张表的数据是否对所有租户语义一致。菜单、字典、系统参数是平台级数据，各租户读同一份，进白名单；业务数据各租户互不可见，不进。把业务表加进白名单等于对所有租户开放全表，改之前先确认语义。
 

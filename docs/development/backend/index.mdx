@@ -11,7 +11,7 @@ ContiNew Admin 后端基于 Spring Boot 3.5.16（Java 17），脚手架能力由
 
 ### 分层子包
 
-`continew-system` 的 `auth`、`system` 与 `continew-plugin` 下各插件按同一套分层子包组织：`controller`、`service`（含 `impl`）、`mapper`、`model.entity` / `model.query` / `model.req` / `model.resp`，按需补充 `enums`、`constant`、`util`、`config`、`validation`。实体继承 common 的 `BaseDO`（自带 `id`、`createUser`、`createTime`、`updateUser`、`updateTime`、`deleted` 字段），字段由 `MyBatisPlusMetaObjectHandler` 在插入与更新时自动填充。完整分层对照表见 项目结构。
+`continew-system` 的 `auth`、`system` 与 `continew-plugin` 下各插件按同一套分层子包组织：`controller`、`service`（含 `impl`）、`mapper`、`model.entity` / `model.query` / `model.req` / `model.resp`，按需补充 `enums`、`constant`、`util`、`config`、`validation`。实体继承 common 的 `BaseDO`（自带 `id`、`createUser`、`createTime`、`updateUser`、`updateTime`、`deleted` 字段）。`createUser`、`createTime` 由 `MyBatisPlusMetaObjectHandler` 在插入时填充，`updateUser`、`updateTime` 在更新时填充；`id` 由 MyBatis-Plus `ASSIGN_ID`（CosID）生成，`deleted` 走逻辑删除配置与库默认值。完整分层对照表见 项目结构。
 
 ### 内部 API 解耦
 
@@ -42,7 +42,7 @@ Controller 直接返回业务对象，Graceful Response（5.0.5-boot3）在出�
   />
   <Card
     title="多租户接入"
-    description="新业务表加 tenant_id 字段并继承 TenantBaseDO 即纳入行级租户隔离，ignore-tables 白名单放行长共享表。"
+    description="新业务表加 tenant_id 列即纳入行级租户隔离，实体可继承 TenantBaseDO 带出 tenantId 字段，ignore-tables 白名单放行全租户共享表。"
   />
   <Card
     title="接口文档"

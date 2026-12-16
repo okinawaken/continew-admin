@@ -9,9 +9,9 @@ description: 说明 ContiNew Admin 的 Sa-Token + JWT 认证、Refresh Token 双
 
 ### Access Token
 
-登录成功后 `AuthTokenService.issue` 调用 `StpUtil.login` 签发 Access Token，JWT 密钥来自环境变量 `ACCESS_TOKEN_JWT_SECRET`（配置键 `sa-token.jwt-secret-key`），令牌名（即请求头名）为 `Authorization`，前端按 `Bearer <token>` 携带。用户上下文（权限、角色、部门、租户）随 `SaLoginParameter.setExtraData` 写入 SaSession，后续请求经 `UserContextHolder.getContext()` 直接读取，不再查库。
+登录成功后 `AuthTokenService.issue` 调用 `StpUtil.login` 签发 Access Token，JWT 密钥来自环境变量 `ACCESS_TOKEN_JWT_SECRET`（配置键 `sa-token.jwt-secret-key`），令牌名（即请求头名）为 `Authorization`，前端按 `Bearer <token>` 携带。请求上下文（IP、归属地、浏览器、操作系统、登录时间、租户 ID、客户端 ID）与客户端 ID、会话 ID 经 `SaLoginParameter.setExtraData` 写入 SaSession；用户上下文（权限、角色、部门）由 `UserContextHolder.setContext` 单独写入 SaSession 的 `USER` 键，后续请求经 `UserContextHolder.getContext()` 直接读取，不再查库。
 
-有效期与活跃频率不在配置文件写死。`sa-token.timeout`、`active-timeout`、并发登录数量等策略改由「系统管理 → 系统配置 → 客户端配置」页面按客户端动态管理（存 `sys_client` 表），登录时 `SaLoginParameter` 从客户端配置逐值设置。同一账号可以同时持有 Web、App 等多个不同客户端的会话，各自的过期策略互不影响。
+有效期与活跃频率不在配置文件写死。`sa-token.timeout`、`active-timeout` 等策略改由「系统管理 → 系统配置 → 客户端配置」页面按客户端动态管理（存 `sys_client` 表），登录时 `SaLoginParameter` 从客户端配置设置活跃超时、有效期与设备类型；并发登录数量不由 Sa-Token 控制，`AuthTokenServiceImpl` 固定 `isConcurrent = true`、`maxLoginCount = -1`，由 Refresh Session 层执行。同一账号可以同时持有 Web、App 等多个不同客户端的会话，各自的过期策略互不影响。
 
 ### Refresh Token
 
@@ -29,7 +29,7 @@ Refresh Token 的密钥来自独立环境变量 `REFRESH_TOKEN_SECRET`，配置�
 
 ## 密码加密传输
 
-登录、注册、重置密码等接口不接收明文密码。前端用 RSA 公钥加密后传输，后端用 `SecureUtils.decryptPasswordByRsaPrivateKey` 以私钥解密，解密失败抛传入的错误信息（如「密码解密失败」）。重置密码等设置新密码的场景用三参重载并传 `isVerifyPattern = true`，解密后顺带校验密码格式（8-32 位，字母与数字至少各一）。
+登录、注册、重置密码等接口不接收明文密码。前端用 RSA 公钥加密后传输，后端用 `SecureUtils.decryptPasswordByRsaPrivateKey` 以私钥解密，解密失败抛传入的错误信息（如「密码解密失败」）。部分设置新密码的场景（如 `UserController` 重置密码、`UserServiceImpl` 新增用户）用三参重载并传 `isVerifyPattern = true`，解密后顺带校验密码格式（8-32 位，字母与数字至少各一）；用户自助修改密码（`UserProfileController`）与租户重置管理员密码（`TenantController`）用两参重载。
 
 密钥对走 `continew-starter.encrypt.field` 配置，生产环境由 `FIELD_ENCRYPT_PUBLIC_KEY`、`FIELD_ENCRYPT_PRIVATE_KEY` 环境变量注入，dev 环境配置文件里有仅供本地使用的示例密钥。入库使用 BCrypt（`continew-starter.encrypt.password-encoder` 的 `algorithm: BCRYPT`），`PasswordEncoder.matches` 完成比对。
 

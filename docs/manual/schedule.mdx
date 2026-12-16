@@ -45,15 +45,15 @@ prod 环境 `SCHEDULE_PASSWORD` 与 `SCHEDULE_TOKEN` 无默认值，必须由环
 新增任务的字段由 `JobReq` 定义，常用的几组如下。
 
 - 基本信息：任务组、任务名称、描述；
-- 触发：触发类型（Cron、固定间隔等 `JobTriggerTypeEnum`）与间隔时长，页面内置 GenCron 组件辅助生成 Cron 表达式；
-- 执行：任务类型（`JobTaskTypeEnum`，如单机、广播、分片）、执行器名称（客户端注册的执行器 Bean 名）、任务参数；
+- 触发：触发类型（固定时间、CRON，见 `JobTriggerTypeEnum`）与触发时间或 Cron 表达式，页面内置 GenCron 组件辅助生成 Cron 表达式；
+- 执行：任务类型（`JobTaskTypeEnum`，集群、广播、静态切片）、执行器名称（客户端注册的执行器 Bean 名）、任务参数；
 - 策略：路由策略（`JobRouteStrategyEnum`）、阻塞策略（`JobBlockStrategyEnum`）、超时时间、最大重试次数、重试间隔、并行数。
 
 「执行任务」按钮调用 `POST /schedule/job/trigger/{id}`（权限码 `schedule:job:trigger`）立即触发一次，常用于联调。
 
 ## 任务日志
 
-「任务调度 → 任务日志」（菜单 ID 8020）对应接口前缀 `/schedule/log`，查询每次任务实例的执行记录：触发原因、执行状态、执行节点、耗时与失败堆栈。日志由客户端经 `SnailLogbackAppender` 上报到调度服务端（`SnailJobConfiguration.onStarting` 在服务启动时挂载该 Appender），管理界面再从 OpenAPI 查询，本地同样不留存。
+「任务调度 → 任务日志」（菜单 ID 8020）对应接口前缀 `/schedule/log`，查询每次任务实例的执行记录：任务组、任务名称、执行状态、操作原因、执行器类型与执行器名称、执行时间。日志由客户端经 `SnailLogbackAppender` 上报到调度服务端（`SnailJobConfiguration.onStarting` 在服务启动时挂载该 Appender），管理界面再从 OpenAPI 查询，本地同样不留存。
 
 <Callout type="info">
 任务日志页面拉取的是调度服务端的执行日志，与「系统监控 → 系统日志」中记录的管理操作日志（登录、新增任务等）是两个来源。

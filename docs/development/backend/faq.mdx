@@ -28,7 +28,7 @@ org.springframework.web.servlet.NoHandlerFoundException: No endpoint GET /xxx
 3. **模块是否进入运行时依赖**：新增 Maven 模块后，在根 POM 的 `<modules>` 与 `dependencyManagement` 登记，并让 `continew-server` 依赖它；只聚合、不被 server 依赖的模块不会进最终应用；
 4. **组件注解是否完整**：实现类要有 `@Service` / `@Component`，配置类要有 `@Configuration`，Mapper 按项目约定扫描；接口本身不是 Bean，必须有实现；
 5. **自动配置是否注册**：Starter 模块的自动配置类要登记在 `AutoConfiguration.imports`，并确认没有被 `spring.autoconfigure.exclude` 或 `@ConditionalOnProperty` 条件关闭；
-6. **应用基础包配置**：改包名时同步修改 `application.base-package`。它用于全局枚举字典、接口文档等扫描，虽不等同于 Spring `@ComponentScan`，但漏改会造成“Bean 在，扩展功能找不到”的另一类问题。
+6. **应用基础包配置**：改包名时同步修改 `application.base-package`。它用于全局枚举字典、代码生成器枚举导入与 MyBatis 类型别名（`type-aliases-package`）等扫描，虽不等同于 Spring `@ComponentScan`，但漏改会造成“Bean 在，扩展功能找不到”的另一类问题。
 
 排查时用 IDE 的 Bean 查找、Spring Boot 条件评估报告（`--debug`）与启动日志确认，不要靠反复加 `@ComponentScan("*")` 扩大扫描范围来掩盖模块依赖错误。
 
@@ -66,9 +66,9 @@ org.springframework.web.servlet.NoHandlerFoundException: No endpoint GET /xxx
 
 ### 改了角色或权限后行为没变化
 
-用户上下文（权限、角色、数据范围）在登录时写入 SaSession，运行期改角色授权不影响已签发的会话。
+用户上下文（权限、角色、数据范围）在登录时写入 SaSession。运行期修改角色信息、角色功能权限、角色数据权限或分配角色时，`RoleServiceImpl` 会调用 `updateUserContext` 重新加载在线用户的角色与权限并写回 SaSession，已登录用户无需重新登录即可生效。
 
-让用户重新登录，或调 `POST /auth/refresh` 刷新令牌。`AuthTokenServiceImpl.buildUserContext` 在刷新时重新加载权限与角色，刷新后即生效。
+若改的是菜单本身等未触发上下文刷新的配置，让用户重新登录，或调 `POST /auth/refresh` 刷新令牌。`AuthTokenServiceImpl.buildUserContext` 在刷新时重新加载权限与角色。
 
 ### 刷新令牌报「登录状态已失效」
 
@@ -80,15 +80,15 @@ Refresh Session 过期、被撤销，或 Cookie 没带。浏览器端 Refresh To
 
 ### 新业务表查询返回全部租户的数据
 
-实体继承了 `BaseDO` 而不是 `TenantBaseDO`，且表没加 `tenant_id` 列。租户拦截器只对包含 `tenant_id` 列的实体拼条件，缺列的表静默跳过，表现为不过滤。
+表被加进了 `continew-starter.tenant.ignore-tables` 白名单，或当前线程的租户上下文被忽略。租户拦截器只按表名与忽略开关判断是否拼条件，不会检查实体是否声明 `tenantId` 字段。
 
-按 [多租户接入](./tenant) 补齐 `tenant_id` 列与索引，实体改继承 `TenantBaseDO`；存量数据回填 `tenant_id = 0` 后再观察。
+从 `ignore-tables` 移除该表，并确认当前线程存在租户上下文；确认表已按 [多租户接入](./tenant) 补齐 `tenant_id` 列与索引，存量数据回填 `tenant_id = 0` 后再观察。
 
 ### 新业务表一个租户都查不到数据
 
-表被加进了 `continew-starter.tenant.ignore-tables`，或实体没有 `tenantId` 字段导致插入时没回填。白名单表不拼条件、不回填，行为与预期相反。
+表被加进了 `continew-starter.tenant.ignore-tables`，或插入时租户上下文被忽略。租户插入回填在 SQL 层由 `TenantLineInnerInterceptor.processInsert` 完成，与实体是否声明 `tenantId` 字段无关；白名单表不拼条件、不回填，行为与预期相反。
 
-先从 `ignore-tables` 移除该表；确认实体继承 `TenantBaseDO`；已插入的行手动核对 `tenant_id` 值。
+先从 `ignore-tables` 移除该表；确认当前线程的租户上下文存在；已插入的行手动核对 `tenant_id` 值。
 
 ### 登录后接口全部走默认租户
 

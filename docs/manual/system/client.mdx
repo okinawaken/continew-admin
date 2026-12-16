@@ -3,7 +3,7 @@ title: 客户端配置
 description: 多端认证客户端的维护，包括 Token 有效期、Refresh Token 策略与并发登录控制。
 ---
 
-客户端配置为每种接入端（PC 浏览器、安卓、小程序）定义独立的认证策略，功能入口在「系统管理 -> 客户端配置」（前端位于系统配置的客户端页签），后端接口前缀为 `/system/client`，对应 `ClientController`。配置存储在 `sys_client` 表，登录时按请求头携带的客户端 ID 匹配策略。
+客户端配置为每种接入端（PC 浏览器、安卓、小程序）定义独立的认证策略，功能入口在「系统管理 -> 客户端配置」（前端位于系统配置的客户端页签），后端接口前缀为 `/system/client`，对应 `ClientController`。配置存储在 `sys_client` 表，登录时按请求体中的 `clientId` 匹配策略。
 
 ## 客户端字段
 
@@ -58,5 +58,5 @@ Refresh Token 是 4.2 引入的双令牌机制（`continew-starter-auth-refresh-
 - `is_concurrent = false`：新登录挤掉旧登录，`replaced_range` 控制挤下线范围（仅当前客户端类型或所有客户端类型）。
 
 <Callout type="warn">
-`max_login_count` 只在允许并发且 Sa-Token 未开 `is-share` 时生效，admin 默认 `sa-token.is-share: false`，满足条件。溢出下线方式留空时超过上限的新登录会被直接拒绝。
+`max_login_count` 的并发控制由 Refresh Session 层执行，Sa-Token 侧的 `isConcurrent` 固定为 `true`、`maxLoginCount` 固定为 `-1`。`max_login_count` 不为 `-1` 时 `overflow_logout_mode` 必填；若数据库中该字段为空，starter 默认按 `REPLACED` 处理，即顶掉最旧的会话，而不是拒绝新登录。
 </Callout>

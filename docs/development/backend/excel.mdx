@@ -31,7 +31,7 @@ public class LoginLogExportResp implements Serializable {
 
 ### 手动导出
 
-不走 CRUD 套件的场景直接调 `ExcelUtils.export(list, fileName, clazz, response)`，或五参重载自定义 sheet 名与排除字段。Controller 方法返回 `void` 并标注 `@ExcludeFromGracefulResponse`，防止文件流被全局响应包装污染。
+不走 CRUD 套件的场景直接调 `ExcelUtils.export(list, fileName, clazz, response)`，或六参重载自定义 sheet 名与排除字段。Controller 方法返回 `void` 并标注 `@ExcludeFromGracefulResponse`，防止文件流被全局响应包装污染。
 
 ## 字典转换
 
@@ -74,7 +74,7 @@ importRowList = EasyExcel.read(file.getInputStream())
 </Step>
 <Step>
 
-确认导入。前端展示解析统计后由用户确认，`importUser` 按 `importKey` 从 Redis 取回行数据（过期直接报「导入已过期，请重新上传」），逐行通过参数校验后落库，方法标注 `@Transactional(rollbackFor = Exception.class)` 保证整批原子性。导入行模型（`UserImportRowReq`）上的校验注解在落库前再次生效，密码字段只在 `CrudValidationGroup.Create` 分组下强制非空。
+确认导入。前端展示解析统计后由用户确认，`importUser` 按 `importKey` 从 Redis 取回行数据（过期直接报「导入已过期，请重新上传」），落库前只做导入策略校验（重复用户处理规则、库内已存在数据检查），方法标注 `@Transactional(rollbackFor = Exception.class)` 保证整批原子性。行模型（`UserImportRowReq`）的校验注解在解析阶段由 `filterImportData` 以 Default 分组执行 `ValidationUtil.validate`；密码字段的 `@NotBlank` 属于 `CrudValidationGroup.Create` 分组，该流程不会触发。
 
 </Step>
 </Steps>

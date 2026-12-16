@@ -41,7 +41,7 @@ Wrapper 首次运行要从 `repo.maven.apache.org` 下载 Maven 3.9.16，网络�
 
 1. 确认 MySQL 已启动且监听 30000（dev 默认地址 `192.168.124.200:30000`）；
 2. 确认已创建数据库，默认库名 `continew_admin`，改名需同步改 `MYSQL_DATABASE`；
-3. dev 环境数据源默认账号 `root`，密码需通过 `MYSQL_ROOT_PASSWORD` 环境变量注入，不要直接改文件里的默认值提交上去。
+3. dev 环境数据源默认账号 `root`，密码需通过 `MYSQL_ROOT_PASSWORD` 环境变量注入，不要直接改配置文件后再提交。
 
 ### 启动即报 Redis 连接失败
 
@@ -95,7 +95,7 @@ Access Token 只存内存，刷新依赖 Refresh Token 的 HttpOnly Cookie。Coo
 
 经 Nginx 反代但没配置 `continew-starter.refresh-token.trusted-proxy-addresses` 时，后端按连接对端地址限流，全站用户共享 Nginx 这一个 IP 的限流桶（`ip-rate-limit` 默认 60 次/分钟），`/auth/refresh` 是匿名接口，公共桶被填满就全站 429。
 
-把 `trusted-proxy-addresses` 配为 Nginx 出口地址，并确认 Nginx 显式覆盖 `X-Forwarded-For $remote_addr`（仓库自带 nginx.conf 已处理）。
+把 `trusted-proxy-addresses` 配为 Nginx 出口地址，并确认 Nginx 显式覆盖 `X-Forwarded-For $remote_addr`。
 
 ## 端口
 
@@ -115,7 +115,7 @@ dev server 把 `VITE_API_PREFIX`（默认 `/dev-api`）代理到 `VITE_API_BASE_
 
 WebSocket 走 `/websocket` 路径，dev 直接连 `ws://localhost:8000`。经 Nginx 部署后连不上，基本是代理没转发 Upgrade 头。
 
-按仓库自带 nginx.conf 的后端站点配置，确认 `proxy_http_version 1.1` 与 `Upgrade`、`Connection` 两个头已设置；前端 `VITE_API_WS_URL` 生产用 `wss://`。
+按后端站点配置确认 `proxy_http_version 1.1` 与 `Upgrade`、`Connection` 两个头已设置；前端 `VITE_API_WS_URL` 生产用 `wss://`。
 
 ## 依赖
 
@@ -129,7 +129,7 @@ ContiNew Starter 已发布到 Maven 中央仓库（`top.continew.starter`），a
 
 项目依赖由根 `pom.xml` 的 `dependencyManagement` 与 ContiNew Starter BOM 统一管理，自行升级单个依赖（尤其 Sa-Token、MyBatis Plus、Snail Job）容易与 Starter 内部版本打架。
 
-先 `./mvnw dependency:tree` 找出谁引入了冲突版本；升级以 Starter 发布的适配版本为准（README 徽章标注当前适配的 Starter 版本），不要绕开 BOM 单独 bump。
+先 `./mvnw dependency:tree` 找出谁引入了冲突版本；升级以 Starter 发布的适配版本为准（当前 4.2.0 适配 ContiNew Starter 2.17.0，见根 `pom.xml` 的 parent 版本），不要绕开 BOM 单独 bump。
 
 ### 前端类型检查报错导致 `pnpm build` 中断
 
