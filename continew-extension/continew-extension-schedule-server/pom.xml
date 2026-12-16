@@ -14,6 +14,11 @@
     <name>${project.artifactId}</name>
     <description>任务调度服务端</description>
 
+    <properties>
+        <!-- 锁定与 SnailJob 服务端一致的 MyBatis Plus 版本 -->
+        <snail-job.mybatis-plus.version>3.5.14</snail-job.mybatis-plus.version>
+    </properties>
+
     <dependencyManagement>
         <dependencies>
             <!-- 锁定与 SnailJob 服务端一致的 MyBatis Plus 版本：
@@ -22,7 +27,7 @@
             <dependency>
                 <groupId>com.baomidou</groupId>
                 <artifactId>mybatis-plus-bom</artifactId>
-                <version>3.5.14</version>
+                <version>${snail-job.mybatis-plus.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>

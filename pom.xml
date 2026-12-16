@@ -81,6 +81,13 @@
                 <artifactId>continew-plugin-generator</artifactId>
                 <version>${revision}</version>
             </dependency>
+
+            <!-- 任务调度服务端（独立部署的扩展服务） -->
+            <dependency>
+                <groupId>${project.groupId}</groupId>
+                <artifactId>continew-extension-schedule-server</artifactId>
+                <version>${revision}</version>
+            </dependency>
         </dependencies>
     </dependencyManagement>
 
