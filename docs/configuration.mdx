@@ -30,7 +30,7 @@ dev 预置了字段加密的示例 RSA 密钥对与 AES 密钥，仅供本地联
 
 配置文件中所有 `${VAR}` 形式的值都来自环境变量。非凭据类变量在 dev 中带默认值，可以不改；凭据类变量在 prod 中强制注入，缺失即启动失败，这是有意设计，让配置问题在启动期暴露而不是运行到一半才炸。
 
-本地用 IDEA 启动时，在运行配置的 Environment variables 里追加。完整的变量清单（用途、dev 默认值、prod 是否必填）见[环境变量参考](/docs/admin/reference/environment)。
+本地用 IDEA 启动时，在运行配置的 Environment variables 里追加。完整的变量清单（用途、dev 默认值、prod 是否必填）见环境变量参考。
 
 <Callout type="info">
 变量名统一大写下划线风格，与配置里的 `${...}` 占位一一对应。新增凭据时沿用同一模式：prod 中不给默认值。
@@ -44,16 +44,16 @@ dev 预置了字段加密的示例 RSA 密钥对与 AES 密钥，仅供本地联
 
 项目里的配置键分属两个层面，写新功能时按下表决定配置放哪里：
 
-- **框架级配置键**（`continew-starter.*`、`sa-token.*`、`mybatis-plus.*` 等）由 ContiNew Starter 定义，全部可选项与默认值见[配置项参考](/docs/starter/reference/properties)。Admin 文档只说明 Admin 给这些键填的值，不重复定义。
+- **框架级配置键**（`continew-starter.*`、`sa-token.*`、`mybatis-plus.*` 等）由 ContiNew Starter 定义，全部可选项与默认值见配置项参考。Admin 文档只说明 Admin 给这些键填的值，不重复定义。
 - **应用级配置键**（`application.*`、`avatar.*`、`captcha.*`、`generator.*` 等）由 Admin 自身定义，直接在对应 `application-*.yml` 中维护。
-- **页面上维护的运行时配置**（网站、安全、登录、邮件、短信、存储、客户端）优先用「系统管理 → 系统配置」页面管理，不写进配置文件。配置文件里的 `spring.mail` 与 `sms` 块与页面配置二选一，实际开发时注释或删除另一方，避免两处漂移。见[系统配置](/docs/admin/manual/system/option)。
+- **页面上维护的运行时配置**（网站、安全、登录、邮件、短信、存储、客户端）优先用「系统管理 → 系统配置」页面管理，不写进配置文件。配置文件里的 `spring.mail` 与 `sms` 块与页面配置二选一，实际开发时注释或删除另一方，避免两处漂移。见系统配置。
 
 ## 哪里查具体配置
 
 | 你要改什么 | 看哪一页 |
 |:-----------|:---------|
-| 本地数据库、Redis、端口 | [快速开始](/docs/admin) |
-| 网站、密码策略、邮件、登录开关 | [系统配置](/docs/admin/manual/system/option) |
-| 双令牌 Cookie 与代理限流 | [认证与安全](/docs/admin/development/backend/security) |
-| 租户隔离与忽略表 | [多租户接入](/docs/admin/development/backend/tenant) |
-| 第三方登录平台凭据 | [JustAuth](/docs/starter/modules/auth/justauth) |
+| 本地数据库、Redis、端口 | 快速开始 |
+| 网站、密码策略、邮件、登录开关 | 系统配置 |
+| 双令牌 Cookie 与代理限流 | 认证与安全 |
+| 租户隔离与忽略表 | 多租户接入 |
+| 第三方登录平台凭据 | JustAuth |

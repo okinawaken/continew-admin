@@ -3,7 +3,7 @@ title: 常见问题
 description: 按症状排查 ContiNew Admin 入门阶段的常见问题，覆盖环境、启动、登录、端口与依赖五类。
 ---
 
-本文按「症状 → 原因 → 处理」组织入门阶段的常见问题，定位到具体配置键与报错特征。配置细节见 [配置说明](/docs/admin/configuration)。
+本文按「症状 → 原因 → 处理」组织入门阶段的常见问题，定位到具体配置键与报错特征。配置细节见 配置说明。
 
 ## 环境
 
@@ -59,7 +59,7 @@ Wrapper 首次运行要从 `repo.maven.apache.org` 下载 Maven 3.9.16，网络�
 
 报错特征为 `Could not resolve placeholder 'ACCESS_TOKEN_JWT_SECRET'` 之类。prod 环境的核心凭据无默认值，这是有意设计，缺失即启动失败。
 
-对照[环境变量参考](/docs/admin/reference/environment)的凭据清单逐项注入，至少包括 `DB_PWD`、`REDIS_PWD`、`FIELD_ENCRYPT_PASSWORD`、`FIELD_ENCRYPT_PUBLIC_KEY`、`FIELD_ENCRYPT_PRIVATE_KEY`、`ACCESS_TOKEN_JWT_SECRET`、`REFRESH_TOKEN_SECRET`；启用任务调度还要 `SCHEDULE_PASSWORD`、`SCHEDULE_TOKEN`；设置 `JUSTAUTH_ENABLED=true` 后，只为实际使用的平台补 `JUSTAUTH_<平台>_CLIENT_ID` 与 `JUSTAUTH_<平台>_SECRET`。
+对照环境变量参考的凭据清单逐项注入，至少包括 `DB_PWD`、`REDIS_PWD`、`FIELD_ENCRYPT_PASSWORD`、`FIELD_ENCRYPT_PUBLIC_KEY`、`FIELD_ENCRYPT_PRIVATE_KEY`、`ACCESS_TOKEN_JWT_SECRET`、`REFRESH_TOKEN_SECRET`；启用任务调度还要 `SCHEDULE_PASSWORD`、`SCHEDULE_TOKEN`；设置 `JUSTAUTH_ENABLED=true` 后，只为实际使用的平台补 `JUSTAUTH_<平台>_CLIENT_ID` 与 `JUSTAUTH_<平台>_SECRET`。
 
 ### 任务调度相关报错
 
@@ -75,7 +75,7 @@ prod 默认 `snail-job.enabled: true`，没部署调度中心时启动或访问�
 
 如果启用了行为验证码（邮箱、手机验证码登录页的滑动拼图），它的失败锁定默认是关闭的：`continew-starter.captcha.behavior` 下 `req-frequency-limit-enable` 默认为 `0`，此时 `req-get-lock-limit` / `req-get-lock-seconds` 不生效。只有手动把开关打开，才会出现「一分钟内失败 5 次锁定 300 秒」。
 
-最后确认用户名密码本身正确。本地初始数据库的超管是 admin / admin123（见 `main_data.sql` 初始化脚本注释，首次登录后应立即修改）；在线演示站的密码以演示页说明为准，可能被访客改过。
+最后确认用户名密码本身正确。本地初始数据库的超管是 admin / admin123（见 `main_data.sql` 初始化脚本注释，首次登录后应立即修改）。
 
 ### 登录请求直接 401 或提示客户端无效
 

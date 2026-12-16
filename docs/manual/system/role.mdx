@@ -49,7 +49,7 @@ description: 角色的功能权限、数据权限与关联用户分配，以及�
 | 4 | 仅本人数据权限 |
 | 5 | 自定义数据权限 |
 
-取值为 5 时，可见部门集合来自 `sys_role_dept` 表（`dept_check_strictly` 控制勾选联动）。实现上由 `continew-starter-extension-datapermission-mp` 在 SQL 层追加条件，当前用户的数据范围由 `DefaultDataPermissionUserDataProvider` 提供，已接入的 Mapper 有 `UserMapper`、`AppMapper`。机制细节见 [ContiNew Starter 数据权限文档](/docs/starter/modules/extension/data-permission)。
+取值为 5 时，可见部门集合来自 `sys_role_dept` 表（`dept_check_strictly` 控制勾选联动）。实现上由 `continew-starter-extension-datapermission-mp` 在 SQL 层追加条件，当前用户的数据范围由 `DefaultDataPermissionUserDataProvider` 提供，已接入的 Mapper 有 `UserMapper`、`AppMapper`。机制细节见 ContiNew Starter 数据权限文档。
 
 ## 分配用户
 

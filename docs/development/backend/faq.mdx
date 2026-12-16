@@ -3,7 +3,7 @@ title: 常见问题
 description: 按症状组织后端二次开发的常见问题，覆盖 CRUD、权限、租户、数据权限、Excel 与接口文档六类。
 ---
 
-本文收集后端二次开发阶段的高频问题，按「症状 → 原因 → 处理」组织。环境与启动类问题见 [常见问题](/docs/admin/reference/faq)。
+本文收集后端二次开发阶段的高频问题，按「症状 → 原因 → 处理」组织。环境与启动类问题见 常见问题。
 
 ## Spring Bean 与接口扫描
 
@@ -74,7 +74,7 @@ org.springframework.web.servlet.NoHandlerFoundException: No endpoint GET /xxx
 
 Refresh Session 过期、被撤销，或 Cookie 没带。浏览器端 Refresh Token 只存在于 HttpOnly Cookie，前端代理或 Nginx 把 Cookie 剥离后刷新必然失败。
 
-排查顺序与 [常见问题](/docs/admin/reference/faq) 的「刷新页面掉线」一致：先看 `cookie-path` 是否覆盖代理前缀，再看 `Set-Cookie` 是否到达浏览器，最后查 Redis 中会话是否还存在。
+排查顺序与 常见问题 的「刷新页面掉线」一致：先看 `cookie-path` 是否覆盖代理前缀，再看 `Set-Cookie` 是否到达浏览器，最后查 Redis 中会话是否还存在。
 
 ## 多租户
 

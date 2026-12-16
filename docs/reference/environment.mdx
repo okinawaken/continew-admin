@@ -3,7 +3,7 @@ title: 环境与配置
 description: 汇总 ContiNew Admin 后端环境变量、profile 差异与前端 .env 配置项，供部署与本地开发时逐项对照。
 ---
 
-ContiNew Admin 的配置分两侧。后端在 `continew-server/src/main/resources/config/` 下按 profile 拆分 YAML，前端在仓库根目录按 `.env.<mode>` 拆分环境变量。本页把两侧需要注入的变量和关键配置块列全，默认值与源码保持一致。各配置块的语义讲解见 [配置说明](/docs/admin/configuration)，本页只做对照参考。
+ContiNew Admin 的配置分两侧。后端在 `continew-server/src/main/resources/config/` 下按 profile 拆分 YAML，前端在仓库根目录按 `.env.<mode>` 拆分环境变量。本页把两侧需要注入的变量和关键配置块列全，默认值与源码保持一致。各配置块的语义讲解见 配置说明，本页只做对照参考。
 
 ## 后端配置
 
@@ -59,7 +59,7 @@ dev 环境的必需变量都有默认值，不注入也能启动。prod 环境�
 
 ### 通用配置块速查
 
-以下配置块定义在 `application.yml`，两个环境共用。配置项本身的语义属于 ContiNew Starter，完整定义见 [ContiNew Starter 文档](/docs/starter)；这里列的是 admin 填的值。
+以下配置块定义在 `application.yml`，两个环境共用。配置项本身的语义属于 ContiNew Starter，完整定义见 ContiNew Starter 文档；这里列的是 admin 填的值。
 
 | 配置块 | 关键值 |
 |:-------|:-------|

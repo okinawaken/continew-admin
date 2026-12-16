@@ -84,7 +84,7 @@ Liquibase 脚本放进 `continew-server` 的 `db/changelog/mysql` 目录，与�
 
 ## 配套行为
 
-新增租户时 `TenantService` 会按套餐复制角色、菜单授权并初始化租户管理员，租户编码由 CosID 的 `tenant-code` 生成器产出（RADIX 转换，11 位定长，前缀 `T`）。租户套餐可圈定可用菜单，`ignore-menus` 清单内的菜单对租户不可选。这些属于租户运营侧功能，使用说明见 [租户管理](/docs/admin/manual/tenant/management) 与 [套餐管理](/docs/admin/manual/tenant/package)。
+新增租户时 `TenantService` 会按套餐复制角色、菜单授权并初始化租户管理员，租户编码由 CosID 的 `tenant-code` 生成器产出（RADIX 转换，11 位定长，前缀 `T`）。租户套餐可圈定可用菜单，`ignore-menus` 清单内的菜单对租户不可选。这些属于租户运营侧功能，使用说明见 租户管理 与 套餐管理。
 
 ## 完整参考实现
 
