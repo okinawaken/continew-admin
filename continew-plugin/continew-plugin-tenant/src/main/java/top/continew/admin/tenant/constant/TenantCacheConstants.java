@@ -16,6 +16,8 @@
 
 package top.continew.admin.tenant.constant;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
 import top.continew.admin.common.constant.CacheConstants;
 
 /**
@@ -24,6 +26,7 @@ import top.continew.admin.common.constant.CacheConstants;
  * @author Charles7c
  * @since 4.0.0
  */
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class TenantCacheConstants {
 
     /**
@@ -36,6 +39,4 @@ public class TenantCacheConstants {
      */
     public static final String TENANT_KEY_PREFIX = "TENANT" + DELIMITER;
 
-    private TenantCacheConstants() {
-    }
 }

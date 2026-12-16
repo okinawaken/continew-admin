@@ -16,6 +16,8 @@
 
 package top.continew.admin.auth.adapter;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
 import top.continew.admin.system.enums.LogoutModeEnum;
 import top.continew.admin.system.enums.ReplacedRangeEnum;
 import top.continew.admin.system.model.resp.ClientResp;
@@ -28,10 +30,8 @@ import top.continew.starter.auth.refresh.token.model.RefreshClientPolicy;
  *
  * @author luoqiz
  */
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public final class RefreshClientPolicyMapper {
-
-    private RefreshClientPolicyMapper() {
-    }
 
     /**
      * 将系统客户端响应转换为认证会话模块的最小策略模型。

@@ -16,12 +16,16 @@
 
 package top.continew.admin.common.constant;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
+
 /**
  * 数据源容器相关常量（Crane4j 数据填充组件使用）
  *
  * @author Charles7c
  * @since 2.3.0
  */
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class ContainerConstants {
 
     /**
@@ -39,6 +43,4 @@ public class ContainerConstants {
      */
     public static final String USER_ROLE_NAME_LIST = "UserRoleNameList";
 
-    private ContainerConstants() {
-    }
 }

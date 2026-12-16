@@ -17,6 +17,7 @@
 package top.continew.admin.system.model.entity;
 
 import com.baomidou.mybatisplus.annotation.TableName;
+import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -32,6 +33,7 @@ import java.time.LocalDateTime;
  */
 @Data
 @NoArgsConstructor
+@AllArgsConstructor
 @TableName("sys_notice_log")
 public class NoticeLogDO implements Serializable {
 
@@ -52,10 +54,4 @@ public class NoticeLogDO implements Serializable {
      * 读取时间
      */
     private LocalDateTime readTime;
-
-    public NoticeLogDO(Long noticeId, Long userId, LocalDateTime readTime) {
-        this.noticeId = noticeId;
-        this.userId = userId;
-        this.readTime = readTime;
-    }
 }

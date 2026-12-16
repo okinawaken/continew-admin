@@ -19,6 +19,8 @@ package top.continew.admin.open.util;
 import cn.dev33.satoken.context.SaHolder;
 import cn.dev33.satoken.context.model.SaRequest;
 import cn.dev33.satoken.sign.template.SaSignTemplate;
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
 
 import java.util.Collection;
 
@@ -29,10 +31,8 @@ import java.util.Collection;
  * @author Charles7c
  * @since 3.4.0
  */
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class OpenApiUtils {
-
-    private OpenApiUtils() {
-    }
 
     /**
      * 判断请求是否包含sign参数

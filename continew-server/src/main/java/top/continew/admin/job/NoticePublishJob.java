@@ -20,6 +20,8 @@ import cn.hutool.core.collection.CollUtil;
 import cn.hutool.extra.spring.SpringUtil;
 import com.aizuda.snailjob.client.job.core.annotation.JobExecutor;
 import com.aizuda.snailjob.common.log.SnailJobLog;
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.scheduling.annotation.Scheduled;
@@ -45,11 +47,9 @@ import java.util.List;
  * @author Charles7c
  * @since 3.7.0
  */
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 @Slf4j
 public class NoticePublishJob {
-
-    private NoticePublishJob() {
-    }
 
     /**
      * 定时发布公告（未启用 Snail Job 则使用它）

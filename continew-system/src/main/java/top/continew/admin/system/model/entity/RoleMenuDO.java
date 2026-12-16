@@ -17,6 +17,7 @@
 package top.continew.admin.system.model.entity;
 
 import com.baomidou.mybatisplus.annotation.TableName;
+import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -31,6 +32,7 @@ import java.io.Serializable;
  */
 @Data
 @NoArgsConstructor
+@AllArgsConstructor
 @TableName("sys_role_menu")
 public class RoleMenuDO implements Serializable {
 
@@ -46,9 +48,4 @@ public class RoleMenuDO implements Serializable {
      * 菜单 ID
      */
     private Long menuId;
-
-    public RoleMenuDO(Long roleId, Long menuId) {
-        this.roleId = roleId;
-        this.menuId = menuId;
-    }
 }

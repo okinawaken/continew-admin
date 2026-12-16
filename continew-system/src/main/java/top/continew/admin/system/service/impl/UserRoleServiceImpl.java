@@ -115,14 +115,16 @@ public class UserRoleServiceImpl implements UserRoleService {
         baseMapper.lambdaUpdate().eq(UserRoleDO::getUserId, userId).remove();
         // 保存最新关联
         List<UserRoleDO> userRoleList =
-            CollUtils.mapToList(roleIds, roleId -> new UserRoleDO(userId, roleId));
+            CollUtils.mapToList(roleIds,
+                roleId -> UserRoleDO.builder().userId(userId).roleId(roleId).build());
         return baseMapper.insertBatch(userRoleList);
     }
 
     @Override
     public boolean assignRoleToUsers(Long roleId, List<Long> userIds) {
         List<UserRoleDO> userRoleList =
-            CollUtils.mapToList(userIds, userId -> new UserRoleDO(userId, roleId));
+            CollUtils.mapToList(userIds,
+                userId -> UserRoleDO.builder().userId(userId).roleId(roleId).build());
         return baseMapper.insertBatch(userRoleList);
     }
 

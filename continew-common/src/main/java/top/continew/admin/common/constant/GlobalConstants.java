@@ -16,6 +16,9 @@
 
 package top.continew.admin.common.constant;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
+
 import java.time.ZoneId;
 
 /**
@@ -24,6 +27,7 @@ import java.time.ZoneId;
  * @author Charles7c
  * @since 1.0.0
  */
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class GlobalConstants {
 
     /**
@@ -39,6 +43,7 @@ public class GlobalConstants {
     /**
      * 布尔值常量
      */
+    @NoArgsConstructor(access = AccessLevel.PRIVATE)
     public static class Boolean {
 
         /**
@@ -50,11 +55,5 @@ public class GlobalConstants {
          * 是
          */
         public static final Integer YES = 1;
-
-        private Boolean() {
-        }
-    }
-
-    private GlobalConstants() {
     }
 }

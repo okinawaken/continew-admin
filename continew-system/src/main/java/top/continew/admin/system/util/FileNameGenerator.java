@@ -17,6 +17,8 @@
 package top.continew.admin.system.util;
 
 import cn.hutool.core.util.StrUtil;
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import top.continew.admin.system.enums.FileTypeEnum;
 import top.continew.admin.system.mapper.FileMapper;
@@ -35,12 +37,9 @@ import java.util.List;
  * @author fjwupeng
  * @since 4.2.0
  */
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 @Slf4j
 public class FileNameGenerator {
-
-    private FileNameGenerator() {
-        // 工具类禁止实例化
-    }
 
     /**
      * 生成唯一文件名

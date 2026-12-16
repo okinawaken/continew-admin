@@ -16,12 +16,16 @@
 
 package top.continew.admin.auth.constant;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
+
 /**
  * 认证相关常量
  *
  * @author Charles7c
  * @since 4.0.0
  */
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class AuthConstants {
 
     /**
@@ -39,6 +43,4 @@ public class AuthConstants {
      */
     public static final String REFRESH_URI = "/auth/refresh";
 
-    private AuthConstants() {
-    }
 }

@@ -123,7 +123,7 @@ public class MenuServiceImpl
     @Cached(key = "#roleId", name = CacheConstants.ROLE_MENU_KEY_PREFIX)
     public List<MenuResp> listByRoleId(Long roleId) {
         if (SystemConstants.SUPER_ADMIN_ROLE_ID.equals(roleId)) {
-            return super.list(new MenuQuery(DisEnableStatusEnum.ENABLE), null);
+            return super.list(MenuQuery.builder().status(DisEnableStatusEnum.ENABLE).build(), null);
         }
         List<MenuDO> menuList = baseMapper.selectListByRoleId(roleId);
         List<MenuResp> list = BeanUtil.copyToList(menuList, MenuResp.class);

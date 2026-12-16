@@ -156,7 +156,7 @@ public class SocialLoginHandler extends AbstractLoginHandler<SocialLoginReq> {
      */
     private void sendSecurityMsg(UserDO user) {
         MessageTemplateEnum template = MessageTemplateEnum.SOCIAL_REGISTER;
-        MessageReq req = new MessageReq(MessageTypeEnum.SECURITY);
+        MessageReq req = MessageReq.builder().type(MessageTypeEnum.SECURITY).build();
         req.setTitle(template.getTitle().formatted(applicationProperties.getName()));
         req.setContent(template.getContent().formatted(user.getNickname()));
         messageService.add(req, CollUtil.toList(user.getId().toString()));

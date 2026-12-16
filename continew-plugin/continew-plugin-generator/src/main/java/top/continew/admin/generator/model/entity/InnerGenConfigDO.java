@@ -20,6 +20,7 @@ import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.date.LocalDateTimeUtil;
 import cn.hutool.core.util.StrUtil;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 import top.continew.admin.common.constant.GlobalConstants;
 import top.continew.starter.core.constant.StringConstants;
 
@@ -35,6 +36,7 @@ import java.util.Set;
  * @since 3.3.0
  */
 @Data
+@NoArgsConstructor
 public class InnerGenConfigDO extends GenConfigDO {
 
     @Serial
@@ -104,9 +106,6 @@ public class InnerGenConfigDO extends GenConfigDO {
      * 引入的包
      */
     private List<String> imports;
-
-    public InnerGenConfigDO() {
-    }
 
     public InnerGenConfigDO(GenConfigDO genConfig) {
         BeanUtil.copyProperties(genConfig, this);

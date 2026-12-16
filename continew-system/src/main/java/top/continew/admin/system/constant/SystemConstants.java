@@ -16,12 +16,16 @@
 
 package top.continew.admin.system.constant;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
+
 /**
  * 系统管理相关常量
  *
  * @author Charles7c
  * @since 4.0.0
  */
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class SystemConstants {
 
     /**
@@ -34,6 +38,4 @@ public class SystemConstants {
      */
     public static final String ALL_PERMISSION = "*:*:*";
 
-    private SystemConstants() {
-    }
 }

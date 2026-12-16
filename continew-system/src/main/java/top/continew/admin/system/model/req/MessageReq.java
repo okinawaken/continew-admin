@@ -17,6 +17,8 @@
 package top.continew.admin.system.model.req;
 
 import io.swagger.v3.oas.annotations.media.Schema;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.hibernate.validator.constraints.Length;
@@ -35,6 +37,8 @@ import java.io.Serializable;
  */
 @Data
 @NoArgsConstructor
+@AllArgsConstructor
+@Builder
 @Schema(description = "消息创建请求参数")
 public class MessageReq implements Serializable {
 
@@ -69,8 +73,4 @@ public class MessageReq implements Serializable {
      */
     @Schema(description = "跳转路径", example = "/user/profile")
     private String path;
-
-    public MessageReq(MessageTypeEnum type) {
-        this.type = type;
-    }
 }

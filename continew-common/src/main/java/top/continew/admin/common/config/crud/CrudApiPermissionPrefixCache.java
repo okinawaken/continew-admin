@@ -17,6 +17,8 @@
 package top.continew.admin.common.config.crud;
 
 import cn.hutool.core.util.StrUtil;
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
 import org.springframework.core.annotation.AnnotationUtils;
 import top.continew.starter.core.constant.StringConstants;
 import top.continew.starter.extension.crud.annotation.CrudRequestMapping;
@@ -39,6 +41,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * @author Charles7c
  * @since 4.0.0
  */
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class CrudApiPermissionPrefixCache {
 
     private static final Map<Class<?>, String> PERMISSION_PREFIX_CACHE = new ConcurrentHashMap<>();
@@ -121,6 +124,4 @@ public class CrudApiPermissionPrefixCache {
         return "%s:%s".formatted(moduleName, resourceName);
     }
 
-    private CrudApiPermissionPrefixCache() {
-    }
 }

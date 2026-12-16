@@ -16,12 +16,16 @@
 
 package top.continew.admin.system.constant;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
+
 /**
  * 分片上传常量
  *
  * @author KAI
  * @since 4.1.0
  */
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class MultipartUploadConstants {
 
     // TODO 后续改为从配置文件读取
@@ -84,6 +88,4 @@ public class MultipartUploadConstants {
      */
     public static final long DEFAULT_EXPIRE_HOURS = 24;
 
-    private MultipartUploadConstants() {
-    }
 }

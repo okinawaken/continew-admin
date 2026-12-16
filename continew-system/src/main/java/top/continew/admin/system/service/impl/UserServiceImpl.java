@@ -408,7 +408,8 @@ public class UserServiceImpl
                 userDO.setIsSystem(false);
                 insertList.add(userDO);
             }
-            userRoleDoList.add(new UserRoleDO(userDO.getId(), roleMap.get(row.getRoleName())));
+            userRoleDoList.add(UserRoleDO.builder().userId(userDO.getId())
+                .roleId(roleMap.get(row.getRoleName())).build());
         }
         doImportUser(insertList, updateList, userRoleDoList);
         RedisUtils.delete(CacheConstants.DATA_IMPORT_KEY + req.getImportKey());

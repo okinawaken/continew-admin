@@ -16,12 +16,16 @@
 
 package top.continew.admin.common.constant;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
+
 /**
  * 正则相关常量
  *
  * @author Charles7c
  * @since 1.0.0
  */
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class RegexConstants {
 
     /**
@@ -89,6 +93,4 @@ public class RegexConstants {
         + "|(?:[0-9A-Fa-f]{1,4}:){0,6}::(?:[0-9A-Fa-f]{1,4}:){0,6}[0-9A-Fa-f]{1,4}"
         + ")$";
 
-    private RegexConstants() {
-    }
 }

@@ -17,6 +17,7 @@
 package top.continew.admin.system.model.resp.notice;
 
 import io.swagger.v3.oas.annotations.media.Schema;
+import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -31,6 +32,7 @@ import java.io.Serializable;
  */
 @Data
 @NoArgsConstructor
+@AllArgsConstructor
 @Schema(description = "未读公告数量响应参数")
 public class NoticeUnreadCountResp implements Serializable {
 
@@ -42,8 +44,4 @@ public class NoticeUnreadCountResp implements Serializable {
      */
     @Schema(description = "未读公告数量", example = "1")
     private Integer total;
-
-    public NoticeUnreadCountResp(Integer total) {
-        this.total = total;
-    }
 }

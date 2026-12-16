@@ -17,6 +17,8 @@
 package top.continew.admin.system.model.query;
 
 import io.swagger.v3.oas.annotations.media.Schema;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import top.continew.admin.common.enums.DisEnableStatusEnum;
@@ -35,6 +37,8 @@ import java.util.List;
  */
 @Data
 @NoArgsConstructor
+@AllArgsConstructor
+@Builder
 @Schema(description = "菜单查询条件")
 public class MenuQuery implements Serializable {
 
@@ -54,10 +58,6 @@ public class MenuQuery implements Serializable {
     @Schema(description = "状态", example = "1")
     @Query(type = QueryType.EQ)
     private DisEnableStatusEnum status;
-
-    public MenuQuery(DisEnableStatusEnum status) {
-        this.status = status;
-    }
 
     /**
      * 排除的菜单 ID 列表

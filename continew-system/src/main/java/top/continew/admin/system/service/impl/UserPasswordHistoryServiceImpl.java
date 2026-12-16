@@ -48,7 +48,8 @@ public class UserPasswordHistoryServiceImpl implements UserPasswordHistoryServic
         if (StrUtil.isBlank(password)) {
             return;
         }
-        baseMapper.insert(new UserPasswordHistoryDO(userId, password));
+        baseMapper
+            .insert(UserPasswordHistoryDO.builder().userId(userId).password(password).build());
         // 删除过期历史密码
         baseMapper.deleteExpired(userId, count);
     }

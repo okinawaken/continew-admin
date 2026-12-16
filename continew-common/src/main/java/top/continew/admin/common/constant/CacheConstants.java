@@ -16,6 +16,8 @@
 
 package top.continew.admin.common.constant;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
 import top.continew.starter.core.constant.StringConstants;
 
 /**
@@ -24,6 +26,7 @@ import top.continew.starter.core.constant.StringConstants;
  * @author Charles7c
  * @since 1.0.0
  */
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class CacheConstants {
 
     /**
@@ -72,6 +75,4 @@ public class CacheConstants {
      */
     public static final String DATA_IMPORT_KEY = "SYSTEM" + DELIMITER + "DATA_IMPORT" + DELIMITER;
 
-    private CacheConstants() {
-    }
 }

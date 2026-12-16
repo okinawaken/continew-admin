@@ -161,7 +161,7 @@ public class NoticeServiceImpl extends
         if (CollUtil.isNotEmpty(noticeMethods)
             && noticeMethods.contains(NoticeMethodEnum.SYSTEM_MESSAGE.getValue())) {
             MessageTemplateEnum template = MessageTemplateEnum.NOTICE_PUBLISH;
-            MessageReq req = new MessageReq(MessageTypeEnum.SYSTEM);
+            MessageReq req = MessageReq.builder().type(MessageTypeEnum.SYSTEM).build();
             req.setTitle(template.getTitle());
             req.setContent(template.getContent().formatted(notice.getTitle()));
             req.setPath(template.getPath().formatted(notice.getId()));

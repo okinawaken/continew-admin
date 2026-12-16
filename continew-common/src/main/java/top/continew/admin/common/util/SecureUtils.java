@@ -21,6 +21,8 @@ import cn.hutool.core.util.CharsetUtil;
 import cn.hutool.core.util.ReUtil;
 import cn.hutool.crypto.SecureUtil;
 import cn.hutool.crypto.asymmetric.KeyType;
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
 import top.continew.admin.common.config.RsaProperties;
 import top.continew.admin.common.constant.RegexConstants;
 import top.continew.starter.core.util.ExceptionUtils;
@@ -32,10 +34,8 @@ import top.continew.starter.core.util.validation.ValidationUtils;
  * @author Charles7c
  * @since 1.0.0
  */
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class SecureUtils {
-
-    private SecureUtils() {
-    }
 
     /**
      * 公钥加密

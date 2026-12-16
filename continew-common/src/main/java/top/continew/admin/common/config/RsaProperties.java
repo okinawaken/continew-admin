@@ -17,6 +17,8 @@
 package top.continew.admin.common.config;
 
 import cn.hutool.extra.spring.SpringUtil;
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
 
 /**
  * RSA 配置属性
@@ -25,6 +27,7 @@ import cn.hutool.extra.spring.SpringUtil;
  * @author Charles7c
  * @since 1.0.0
  */
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class RsaProperties {
 
     /**
@@ -38,6 +41,4 @@ public class RsaProperties {
         PUBLIC_KEY = SpringUtil.getProperty("continew-starter.encrypt.field.public-key");
     }
 
-    private RsaProperties() {
-    }
 }

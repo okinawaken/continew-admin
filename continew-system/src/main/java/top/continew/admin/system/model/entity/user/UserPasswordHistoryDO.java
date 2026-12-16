@@ -21,6 +21,8 @@ import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -36,6 +38,8 @@ import java.time.LocalDateTime;
  */
 @Data
 @NoArgsConstructor
+@AllArgsConstructor
+@Builder
 @TableName("sys_user_password_history")
 public class UserPasswordHistoryDO implements Serializable {
 
@@ -63,9 +67,4 @@ public class UserPasswordHistoryDO implements Serializable {
      */
     @TableField(fill = FieldFill.INSERT)
     private LocalDateTime createTime;
-
-    public UserPasswordHistoryDO(Long userId, String password) {
-        this.userId = userId;
-        this.password = password;
-    }
 }

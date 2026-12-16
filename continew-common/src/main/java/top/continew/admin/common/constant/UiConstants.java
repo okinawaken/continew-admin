@@ -16,12 +16,16 @@
 
 package top.continew.admin.common.constant;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
+
 /**
  * UI 相关常量
  *
  * @author Charles7c
  * @since 1.2.0
  */
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class UiConstants {
 
     /**
@@ -49,6 +53,4 @@ public class UiConstants {
      */
     public static final String COLOR_DEFAULT = "default";
 
-    private UiConstants() {
-    }
 }

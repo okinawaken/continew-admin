@@ -17,6 +17,7 @@
 package top.continew.admin.tenant.model.entity;
 
 import com.baomidou.mybatisplus.annotation.TableName;
+import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -31,6 +32,7 @@ import java.io.Serializable;
  */
 @Data
 @NoArgsConstructor
+@AllArgsConstructor
 @TableName("tenant_package_menu")
 public class PackageMenuDO implements Serializable {
 
@@ -46,9 +48,4 @@ public class PackageMenuDO implements Serializable {
      * 菜单 ID
      */
     private Long menuId;
-
-    public PackageMenuDO(Long packageId, Long menuId) {
-        this.packageId = packageId;
-        this.menuId = menuId;
-    }
 }

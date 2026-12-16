@@ -21,6 +21,8 @@ import cn.dev33.satoken.stp.StpUtil;
 import cn.hutool.core.convert.Convert;
 import cn.hutool.extra.spring.SpringUtil;
 import com.alibaba.ttl.TransmittableThreadLocal;
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
 import top.continew.admin.common.api.system.UserApi;
 import top.continew.starter.core.util.ExceptionUtils;
 
@@ -30,15 +32,13 @@ import top.continew.starter.core.util.ExceptionUtils;
  * @author Charles7c
  * @since 1.0.0
  */
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class UserContextHolder {
 
     private static final TransmittableThreadLocal<UserContext> CONTEXT_HOLDER =
         new TransmittableThreadLocal<>();
     private static final TransmittableThreadLocal<UserExtraContext> EXTRA_CONTEXT_HOLDER =
         new TransmittableThreadLocal<>();
-
-    private UserContextHolder() {
-    }
 
     /**
      * 设置上下文

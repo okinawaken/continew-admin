@@ -17,6 +17,8 @@
 package top.continew.admin.system.util;
 
 import cn.hutool.core.util.StrUtil;
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
 import top.continew.starter.core.constant.StringConstants;
 import top.continew.starter.core.exception.BadRequestException;
 
@@ -34,6 +36,7 @@ import java.util.regex.Pattern;
  * @author Charles7c
  * @since 4.2.0
  */
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class StoragePathValidator {
 
     /**
@@ -45,9 +48,6 @@ public class StoragePathValidator {
      */
     private static final Pattern OS_ABSOLUTE_PATH_PATTERN =
         Pattern.compile("^/?[a-zA-Z]:.*", Pattern.DOTALL);
-
-    private StoragePathValidator() {
-    }
 
     /**
      * 校验上级目录路径是否合法
