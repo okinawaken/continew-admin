@@ -47,7 +47,7 @@ Spotless 使用 Eclipse JDT 格式化引擎执行 `ocn-eclipse-formatter.xml`，
 
 ```bash
 ./mvnw verify             # 门禁检查：格式不符合将直接构建失败（四道静态门禁 + 单元测试）
-./mvnw compile -Pformat   # 自动修复：格式化 + 清理 import
+./mvnw spotless:apply     # 自动修复：格式化 + 清理 import
 ```
 
 ### 关键规则

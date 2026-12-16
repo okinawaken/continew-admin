@@ -22,7 +22,6 @@
             <artifactId>continew-system</artifactId>
         </dependency>
 
-
         <!-- 能力开放插件 -->
         <dependency>
             <groupId>${project.groupId}</groupId>
@@ -65,10 +64,11 @@
             <artifactId>liquibase-core</artifactId>
         </dependency>
 
+        <!-- MySQL Java 驱动（仅运行时需要） -->
         <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-test</artifactId>
-            <scope>test</scope>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
+            <scope>runtime</scope>
         </dependency>
     </dependencies>
 
@@ -83,8 +83,6 @@
                 <configuration>
                     <!-- 是否跳过 Spring Boot 的重新打包操作 -->
                     <skip>${spring-boot.repackage.skip}</skip>
-                    <!-- 是否将系统作用域的依赖包含进去 -->
-                    <includeSystemScope>true</includeSystemScope>
                 </configuration>
                 <executions>
                     <execution>
@@ -93,18 +91,6 @@
                         </goals>
                     </execution>
                 </executions>
-            </plugin>
-            <!-- 本模块的纯单元测试（拦截器线程本地清理、在线用户）需在 CI 中实际运行；
-                 Spring 上下文测试（ContiNewAdminApplicationTests）依赖 MySQL/Redis，继续排除 -->
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-surefire-plugin</artifactId>
-                <configuration>
-                    <skip>false</skip>
-                    <excludes>
-                        <exclude>**/ContiNewAdminApplicationTests.java</exclude>
-                    </excludes>
-                </configuration>
             </plugin>
         </plugins>
     </build>

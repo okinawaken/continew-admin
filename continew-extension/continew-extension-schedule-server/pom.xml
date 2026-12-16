@@ -15,11 +15,6 @@
     <name>${project.artifactId}</name>
     <description>任务调度服务端</description>
 
-    <properties>
-        <!-- SnailJob 服务端 -->
-        <snail-job.version>1.10.0</snail-job.version>
-    </properties>
-
     <dependencies>
         <!-- SnailJob（灵活，可靠和快速的分布式任务重试和分布式任务调度平台） -->
         <dependency>

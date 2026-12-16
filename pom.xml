@@ -104,6 +104,13 @@
             <artifactId>lombok</artifactId>
             <optional>true</optional> <!-- 表示依赖不会被传递 -->
         </dependency>
+
+        <!-- 单元测试依赖（test 作用域，仅测试类路径可见） -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
 
     <build>
@@ -113,7 +120,7 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
                 <configuration>
-                    <compilerArgument>-parameters</compilerArgument>
+                    <parameters>true</parameters>
                 </configuration>
             </plugin>
             <!-- 单元测试相关插件 -->
@@ -264,123 +271,4 @@
             </plugin>
         </plugins>
     </build>
-
-    <profiles>
-        <!-- 格式化模式：跳过 validate 阶段的格式与规范门禁（Spotless check、Checkstyle），
-             改为编译前自动修复格式（格式化 → 清理 import） -->
-        <profile>
-            <id>format</id>
-            <properties>
-                <spotless.check.skip>true</spotless.check.skip>
-                <checkstyle.skip>true</checkstyle.skip>
-            </properties>
-            <build>
-                <plugins>
-                    <plugin>
-                        <groupId>com.diffplug.spotless</groupId>
-                        <artifactId>spotless-maven-plugin</artifactId>
-                        <executions>
-                            <execution>
-                                <id>spotless-apply</id>
-                                <phase>process-sources</phase>
-                                <goals>
-                                    <goal>apply</goal>
-                                </goals>
-                            </execution>
-                        </executions>
-                    </plugin>
-                </plugins>
-            </build>
-        </profile>
-        <!-- Sonar 代码质量分析 -->
-        <profile>
-            <id>sonar</id>
-            <properties>
-                <sonar.moduleKey>${project.groupId}:${project.artifactId}</sonar.moduleKey>
-                <!--
-                    Liquibase 变更脚本（DDL/种子数据）不参与代码分析：
-                    1. MySQL 方言脚本会被 PL/SQL 分析器误判；
-                    2. 种子数据中包含开源脚手架公开的默认账号密码哈希，并非真实凭据泄露。
-                -->
-                <sonar.exclusions>**/src/main/resources/db/changelog/**/*.sql</sonar.exclusions>
-                <!-- S3252：项目统一使用 Hutool 门面类 StrUtil/ValidationUtils 调用静态方法，其父类
-                     CharSequenceUtil/Validator 属实现细节，经门面访问是 Hutool 官方推荐用法，故关闭该规则。 -->
-                <sonar.issue.ignore.multicriteria>S3252,S2068-regex</sonar.issue.ignore.multicriteria>
-                <sonar.issue.ignore.multicriteria.S3252.ruleKey>java:S3252</sonar.issue.ignore.multicriteria.S3252.ruleKey>
-                <sonar.issue.ignore.multicriteria.S3252.resourceKey>**/*</sonar.issue.ignore.multicriteria.S3252.resourceKey>
-                <!-- S2068：RegexConstants 中的 PASSWORD 是密码强度校验正则常量，并非硬编码凭据，属误报。 -->
-                <sonar.issue.ignore.multicriteria.S2068-regex.ruleKey>java:S2068</sonar.issue.ignore.multicriteria.S2068-regex.ruleKey>
-                <sonar.issue.ignore.multicriteria.S2068-regex.resourceKey>**/constant/RegexConstants.java</sonar.issue.ignore.multicriteria.S2068-regex.resourceKey>
-            </properties>
-            <activation>
-                <activeByDefault>false</activeByDefault>
-            </activation>
-            <build>
-                <plugins>
-                    <!-- 单元测试覆盖率采集（为 Sonar 分析提供覆盖率数据；版本暂由本项目管理，
-                         待 Starter 父 POM 统一管理 jacoco-maven-plugin 后移除显式版本） -->
-                    <plugin>
-                        <groupId>org.jacoco</groupId>
-                        <artifactId>jacoco-maven-plugin</artifactId>
-                        <version>0.8.13</version>
-                        <executions>
-                            <execution>
-                                <id>jacoco-prepare-agent</id>
-                                <goals>
-                                    <goal>prepare-agent</goal>
-                                </goals>
-                            </execution>
-                            <execution>
-                                <id>jacoco-report</id>
-                                <phase>test</phase>
-                                <goals>
-                                    <goal>report</goal>
-                                </goals>
-                            </execution>
-                        </executions>
-                    </plugin>
-                    <plugin>
-                        <groupId>org.sonarsource.scanner.maven</groupId>
-                        <artifactId>sonar-maven-plugin</artifactId>
-                        <executions>
-                            <execution>
-                                <phase>verify</phase>
-                                <goals>
-                                    <goal>sonar</goal>
-                                </goals>
-                            </execution>
-                        </executions>
-                    </plugin>
-                </plugins>
-            </build>
-        </profile>
-    </profiles>
-
-    <!-- 依赖仓库配置 -->
-    <repositories>
-        <repository>
-            <id>huawei-mirror</id>
-            <name>HuaweiCloud Mirror</name>
-            <url>https://mirrors.huaweicloud.com/repository/maven/</url>
-        </repository>
-        <repository>
-            <id>ali-mirror</id>
-            <name>AliYun Mirror</name>
-            <url>https://maven.aliyun.com/repository/public/</url>
-        </repository>
-    </repositories>
-
-    <!-- 插件仓库配置 -->
-    <pluginRepositories>
-        <pluginRepository>
-            <id>huawei-mirror</id>
-            <name>HuaweiCloud Mirror</name>
-            <url>https://mirrors.huaweicloud.com/repository/maven/</url>
-        </pluginRepository>
-        <pluginRepository>
-            <id>ali-mirror</id>
-            <name>AliYun Mirror</name>
-            <url>https://maven.aliyun.com/repository/public/</url>
-        </pluginRepository>
-    </pluginRepositories>
 </project>

@@ -76,7 +76,7 @@ Maven 多模块工程，根 `pom.xml` 用 `flatten-maven-plugin` 统一 `${revis
 ./mvnw -pl :continew-system -am compile
 
 # 自动修复格式（被 Spotless 门禁拦截时使用：格式化 + 清理无用 import）
-./mvnw compile -Pformat
+./mvnw spotless:apply
 
 # 打包（默认瘦包，依赖、配置外置，生产部署用）
 ./mvnw package
@@ -100,14 +100,12 @@ Maven 多模块工程，根 `pom.xml` 用 `flatten-maven-plugin` 统一 `${revis
 提交 Java 代码前，AI 智能体**必须**让门禁通过：
 
 1. 执行 `./mvnw verify`。门禁依次为：validate 阶段的 **Enforcer**（构建环境与依赖合规）、**Spotless check**（代码格式）、**Checkstyle**（代码规范），编译后 test 阶段的**单元测试**，以及 verify 阶段的 **SpotBugs**（字节码缺陷），任一不通过都会直接构建失败。
-2. 若被 Spotless 拦截，执行 `./mvnw compile -Pformat` 自动修复，然后再执行一次 `./mvnw verify` 确认通过。
+2. 若被 Spotless 拦截，执行 `./mvnw spotless:apply` 自动修复，然后再执行一次 `./mvnw verify` 确认通过。
 3. 全部门禁与单元测试通过后才能提交。
 
 > **无需跑门禁**：四道静态门禁与单元测试只作用于 Java 源码与 POM。仅改文档（`*.md`）、运行时配置（`application*.yml`、`*.properties`）、CI workflow 或脚本时，不触发任何门禁，可直接提交，无需执行 `./mvnw verify`。
 
-构建过程**不会修改任何源码文件**；`-Pformat` 是唯一会修改源码的 profile。不要用 IDE 格式化或 `git diff --check` 替代 Spotless 门禁——IDE 格式化引擎是另一套实现，可能放行项目格式化器拒绝的代码。
-
-> **Sonar 覆盖率**：`./mvnw verify -Psonar` 会激活 JaCoCo（prepare-agent + report），Sonar 分析自动读取各模块 `target/site/jacoco/jacoco.xml`；日常 `./mvnw verify` 不激活该 profile，无额外开销。
+构建过程**不会修改任何源码文件**；`spotless:apply` 是唯一会修改源码的命令。不要用 IDE 格式化或 `git diff --check` 替代 Spotless 门禁——IDE 格式化引擎是另一套实现，可能放行项目格式化器拒绝的代码。
 
 > **Windows 注意**：提交前执行 `./mvnw verify` 后勿再在 IDE 中打开代码窗口，避免不同 IDE 配置导致的格式差异。
 
@@ -127,7 +125,7 @@ Maven 多模块工程，根 `pom.xml` 用 `flatten-maven-plugin` 统一 `${revis
 | 缩进 | **4 空格**（禁用 Tab），续行缩进 4 空格 |
 | 行宽 | 最多 **100 字符**（由 Spotless 的 Eclipse 格式化器 `lineSplit=100` 强制；Checkstyle `LineLength` 设为 150 仅作兜底） |
 | 星号导入 | **禁止**（`AvoidStarImport`），包括静态星导入 |
-| 无用 import | **禁止**（`-Pformat` 自动清理） |
+| 无用 import | **禁止**（`spotless:apply` 自动清理） |
 | import 顺序 | 静态导入置顶，第三方组居中，JDK 平台组（java/javax/jakarta）收尾；组内按字典序（不含尾部分隔符比较，短前缀在前）、组间空行分隔（`CustomImportOrder` 强制，Spotless 不做排序） |
 | 大括号 | `if/else/for/while/do-while` 必须加大括号（`NeedBraces`） |
 | 空行 | 连续空行最多保留 1 行（`EmptyLineSeparator`） |
@@ -152,7 +150,7 @@ Maven 多模块工程，根 `pom.xml` 用 `flatten-maven-plugin` 统一 `${revis
 **提交前检查**：
 
 ```bash
-./mvnw verify     # 四道静态门禁与单元测试必须全部通过（被 Spotless 拦截时使用 -Pformat）
+./mvnw verify     # 四道静态门禁与单元测试必须全部通过（被 Spotless 拦截时使用 ./mvnw spotless:apply）
 ```
 
 ## 安全漏洞
