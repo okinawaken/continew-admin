@@ -28,15 +28,15 @@ dev 环境的必需变量都有默认值，不注入也能启动。prod 环境�
 | 变量 | 作用 | dev 默认值 | prod |
 |:-----|:-----|:-----------|:-----|
 | `PROFILES_ACTIVE` | 启用的 profile | `dev` | 需设为 `prod` |
-| `DB_HOST` | MySQL 主机 | `127.0.0.1` | 有回退，按需注入 |
-| `DB_PORT` | MySQL 端口 | `3306` | 有回退 |
-| `DB_USER` | 数据库用户 | `root` | 有回退 |
-| `DB_NAME` | 数据库名 | `continew_admin` | 有回退 |
-| `DB_PWD` | 数据库密码 | `123456` | 必填，无默认值 |
-| `REDIS_HOST` | Redis 主机 | `127.0.0.1` | 有回退 |
-| `REDIS_PORT` | Redis 端口 | `6379` | 有回退 |
-| `REDIS_PWD` | Redis 密码 | `123456` | 必填，无默认值 |
-| `REDIS_DB` | Redis 数据库索引 | `0` | 有回退 |
+| `MYSQL_HOST` | MySQL 主机 | `192.168.124.200` | 有回退，按需注入 |
+| `MYSQL_PORT` | MySQL 端口 | `30000` | 有回退 |
+| `MYSQL_ROOT_USER` | 数据库用户 | `root` | 有回退 |
+| `MYSQL_DATABASE` | 数据库名 | `continew_admin` | 有回退 |
+| `MYSQL_ROOT_PASSWORD` | 数据库密码 | 无默认值 | 必填，无默认值 |
+| `REDIS_HOST` | Redis 主机 | `192.168.124.200` | 有回退 |
+| `REDIS_PORT` | Redis 端口 | `30001` | 有回退 |
+| `REDIS_PASSWORD` | Redis 密码 | 无默认值 | 必填，无默认值 |
+| `REDIS_DATABASE` | Redis 数据库索引 | `0` | 有回退 |
 | `ACCESS_TOKEN_JWT_SECRET` | Access Token 的 JWT 密钥 | dev 有固定示例值 | 必填，无默认值 |
 | `REFRESH_TOKEN_SECRET` | Refresh Token 签名密钥 | dev 有固定示例值 | 必填，无默认值 |
 | `FIELD_ENCRYPT_PASSWORD` | 字段加密 AES 密钥 | dev 有示例值 | 必填，无默认值 |

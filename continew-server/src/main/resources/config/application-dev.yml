@@ -27,10 +27,10 @@ server:
 --- ### 数据源配置
 spring.datasource:
   type: com.zaxxer.hikari.HikariDataSource
-  # 请务必提前创建好名为 continew_admin 的数据库，如果使用其他数据库名请注意同步修改 DB_NAME 配置
-  url: jdbc:p6spy:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3306}/${DB_NAME:continew_admin}?serverTimezone=Asia/Shanghai&useSSL=true&useUnicode=true&characterEncoding=utf8&rewriteBatchedStatements=true&autoReconnect=true&allowPublicKeyRetrieval=true&nullCatalogMeansCurrent=true
-  username: ${DB_USER:root}
-  password: ${DB_PWD:123456}
+  # 请务必提前创建好名为 continew_admin 的数据库，如果使用其他数据库名请注意同步修改 MYSQL_DATABASE 配置
+  url: jdbc:p6spy:mysql://${MYSQL_HOST:192.168.124.200}:${MYSQL_PORT:30000}/${MYSQL_DATABASE:continew_admin}?serverTimezone=Asia/Shanghai&useSSL=true&useUnicode=true&characterEncoding=utf8&rewriteBatchedStatements=true&autoReconnect=true&allowPublicKeyRetrieval=true&nullCatalogMeansCurrent=true
+  username: ${MYSQL_ROOT_USER:root}
+  password: ${MYSQL_ROOT_PASSWORD}
   driver-class-name: com.p6spy.engine.spy.P6SpyDriver
   hikari:
     # 最大连接数量（默认 10，根据实际环境调整）
@@ -56,13 +56,13 @@ spring.data:
   ## Redis 配置（单机模式）
   redis:
     # 地址
-    host: ${REDIS_HOST:127.0.0.1}
-    # 端口（默认 6379）
-    port: ${REDIS_PORT:6379}
+    host: ${REDIS_HOST:192.168.124.200}
+    # 端口
+    port: ${REDIS_PORT:30001}
     # 密码（未设置密码时请注释掉）
-    password: ${REDIS_PWD:123456}
+    password: ${REDIS_PASSWORD}
     # 数据库索引
-    database: ${REDIS_DB:0}
+    database: ${REDIS_DATABASE:0}
     # 连接超时时间
     timeout: 10s
     # 是否开启 SSL

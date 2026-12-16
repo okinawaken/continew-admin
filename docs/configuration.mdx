@@ -18,7 +18,7 @@ ContiNew Admin 后端的配置文件全部位于 `continew-server` 模块的 `sr
 | 维度 | dev | prod |
 |:-----|:----|:-----|
 | 端口 | 8000 | 18000 |
-| 凭据 | 带示例默认值（如 `DB_PWD:123456`） | 无默认值，缺失即启动失败 |
+| 凭据 | 多数带示例默认值（数据库密码除外） | 无默认值，缺失即启动失败 |
 | SQL 监控 | 数据源经 P6Spy 代理（`jdbc:p6spy:mysql://`） | 直连驱动 `com.mysql.cj.jdbc.Driver` |
 | 跨域 | `allowed-origins: '*'` | 白名单化，仅 `${application.url}` |
 | 访问日志 | `continew-starter.log.access-log.enabled: true` | `false` |

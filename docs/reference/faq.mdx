@@ -39,15 +39,15 @@ Wrapper 首次运行要从 `repo.maven.apache.org` 下载 Maven 3.9.16，网络�
 
 按顺序排查。
 
-1. 确认 MySQL 已启动且监听 3306；
-2. 确认已创建数据库，默认库名 `continew_admin`，改名需同步改 `DB_NAME`；
-3. dev 环境数据源默认账号 `root` / `123456`，本机密码不同就用 `DB_USER`、`DB_PWD` 环境变量覆盖，不要直接改文件里的默认值提交上去。
+1. 确认 MySQL 已启动且监听 30000（dev 默认地址 `192.168.124.200:30000`）；
+2. 确认已创建数据库，默认库名 `continew_admin`，改名需同步改 `MYSQL_DATABASE`；
+3. dev 环境数据源默认账号 `root`，密码需通过 `MYSQL_ROOT_PASSWORD` 环境变量注入，不要直接改文件里的默认值提交上去。
 
 ### 启动即报 Redis 连接失败
 
 报错特征为 `Unable to connect to Redis` 或 `ERR AUTH`。会话、缓存、验证码、限流都依赖 Redis，连不上就无法启动。
 
-确认 Redis 已启动且监听 6379；dev 默认密码 `123456`，本机无密码就把 `application-dev.yml` 中 `spring.data.redis.password` 一行注释掉；改了地址用 `REDIS_HOST`、`REDIS_PORT`、`REDIS_PWD`、`REDIS_DB` 覆盖。
+确认 Redis 已启动且监听 30001（dev 默认地址 `192.168.124.200:30001`）；密码通过 `REDIS_PASSWORD` 环境变量注入（无密码时置空）；改了地址用 `REDIS_HOST`、`REDIS_PORT`、`REDIS_PASSWORD`、`REDIS_DATABASE` 覆盖。
 
 ### 启动报「Field 'xxx' doesn't have a default value」或表不存在
 
@@ -59,7 +59,7 @@ Wrapper 首次运行要从 `repo.maven.apache.org` 下载 Maven 3.9.16，网络�
 
 报错特征为 `Could not resolve placeholder 'ACCESS_TOKEN_JWT_SECRET'` 之类。prod 环境的核心凭据无默认值，这是有意设计，缺失即启动失败。
 
-对照环境变量参考的凭据清单逐项注入，至少包括 `DB_PWD`、`REDIS_PWD`、`FIELD_ENCRYPT_PASSWORD`、`FIELD_ENCRYPT_PUBLIC_KEY`、`FIELD_ENCRYPT_PRIVATE_KEY`、`ACCESS_TOKEN_JWT_SECRET`、`REFRESH_TOKEN_SECRET`；启用任务调度还要 `SCHEDULE_PASSWORD`、`SCHEDULE_TOKEN`；设置 `JUSTAUTH_ENABLED=true` 后，只为实际使用的平台补 `JUSTAUTH_<平台>_CLIENT_ID` 与 `JUSTAUTH_<平台>_SECRET`。
+对照环境变量参考的凭据清单逐项注入，至少包括 `MYSQL_ROOT_PASSWORD`、`REDIS_PASSWORD`（无密码时置空）、`FIELD_ENCRYPT_PASSWORD`、`FIELD_ENCRYPT_PUBLIC_KEY`、`FIELD_ENCRYPT_PRIVATE_KEY`、`ACCESS_TOKEN_JWT_SECRET`、`REFRESH_TOKEN_SECRET`；启用任务调度还要 `SCHEDULE_PASSWORD`、`SCHEDULE_TOKEN`；设置 `JUSTAUTH_ENABLED=true` 后，只为实际使用的平台补 `JUSTAUTH_<平台>_CLIENT_ID` 与 `JUSTAUTH_<平台>_SECRET`。
 
 ### 任务调度相关报错
 
