@@ -34,9 +34,3 @@ description: 在线用户页面展示当前全部有效登录会话，支持按�
 <Callout type="info">
 修改用户密码、禁用用户、调整角色等业务操作也会触发同一会话失效机制（`invalidateUser`），用户需要重新认证才能继续操作。
 </Callout>
-
-## 相关源码
-
-- [OnlineUserController.java](https://github.com/continew-org/continew-admin/blob/dev/continew-system/src/main/java/top/continew/admin/auth/controller/OnlineUserController.java)：在线用户 API，分页查询与强退入口
-- [OnlineUserServiceImpl.java](https://github.com/continew-org/continew-admin/blob/dev/continew-system/src/main/java/top/continew/admin/auth/service/impl/OnlineUserServiceImpl.java)：会话遍历、筛选与强退逻辑
-- [continew-admin-ui/src/views/monitor/online/index.vue](https://github.com/continew-org/continew-admin-ui/blob/dev/src/views/monitor/online/index.vue)：前端页面

@@ -46,9 +46,3 @@ continew-starter.log:
 <Callout type="warn">
 日志包含请求体与响应体，可能夹带业务敏感数据。导出权限应只授予确有审计需要的角色；不需要全量报文的场景，可在方法级用 `@Log(excludes = {...})` 收窄记录范围。
 </Callout>
-
-## 相关源码
-
-- [LogController.java](https://github.com/continew-org/continew-admin/blob/dev/continew-system/src/main/java/top/continew/admin/system/controller/LogController.java)：系统日志 API，查询、详情与导出
-- [LogServiceImpl.java](https://github.com/continew-org/continew-admin/blob/dev/continew-system/src/main/java/top/continew/admin/system/service/impl/LogServiceImpl.java)：查询条件组装与导出实现
-- [continew-admin-ui/src/views/monitor/log/](https://github.com/continew-org/continew-admin-ui/tree/dev/src/views/monitor/log)：登录日志与操作日志前端页面

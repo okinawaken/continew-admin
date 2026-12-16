@@ -56,10 +56,3 @@ description: 目录、菜单、按钮三级资源的维护，动态路由的生�
 ## 清除缓存
 
 角色-菜单关联结果缓存在 Redis（键前缀见 `CacheConstants.ROLE_MENU_KEY_PREFIX`）。菜单或角色调整未即时生效时，可点击「清除缓存」（`DELETE /system/menu/cache`，权限码 `system:menu:clearCache`）按前缀批量删除缓存键，下次请求重新加载。
-
-## 相关源码
-
-- [MenuController](https://github.com/continew-org/continew-admin/blob/dev/continew-system/src/main/java/top/continew/admin/system/controller/MenuController.java)（/system/menu 接口与参数修正）
-- [MenuTypeEnum](https://github.com/continew-org/continew-admin/blob/dev/continew-system/src/main/java/top/continew/admin/system/enums/MenuTypeEnum.java)（菜单类型枚举）
-- [MenuServiceImpl](https://github.com/continew-org/continew-admin/blob/dev/continew-system/src/main/java/top/continew/admin/system/service/impl/MenuServiceImpl.java)（菜单树与路由构建）
-- [前端页面 src/views/system/menu](https://github.com/continew-org/continew-admin-ui/tree/dev/src/views/system/menu)

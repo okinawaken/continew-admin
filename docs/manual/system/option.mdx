@@ -85,9 +85,3 @@ description: 网站、密码、邮件、登录四类系统参数的运行时修�
 <Callout type="warn">
 `sys_option` 没有逻辑删除字段，参数记录由初始化脚本写入，不要直接删行。新增自定义参数类别需要同步扩展 `OptionCategoryEnum` 与前端页面，属于代码级改动。
 </Callout>
-
-## 相关源码
-
-- [OptionController](https://github.com/continew-org/continew-admin/blob/dev/continew-system/src/main/java/top/continew/admin/system/controller/OptionController.java)（/system/option 接口与权限码）
-- [OptionCategoryEnum](https://github.com/continew-org/continew-admin/blob/dev/continew-system/src/main/java/top/continew/admin/system/enums/OptionCategoryEnum.java)（参数类别枚举）
-- [前端页面 src/views/system/config](https://github.com/continew-org/continew-admin-ui/tree/dev/src/views/system/config)（site/security/mail/login 等子页）

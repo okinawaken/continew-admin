@@ -3,7 +3,7 @@ title: 常见问题
 description: 按症状排查 ContiNew Admin 入门阶段的常见问题，覆盖环境、启动、登录、端口与依赖五类。
 ---
 
-本文按「症状 → 原因 → 处理」组织入门阶段的常见问题，定位到具体配置键与报错特征。配置细节见 [配置说明](/docs/admin/configuration)，部署细节见 [部署](./deployment)。
+本文按「症状 → 原因 → 处理」组织入门阶段的常见问题，定位到具体配置键与报错特征。配置细节见 [配置说明](/docs/admin/configuration)。
 
 ## 环境
 
@@ -136,9 +136,3 @@ ContiNew Starter 已发布到 Maven 中央仓库（`top.continew.starter`），a
 `pnpm build` 先执行 `vue-tsc --noEmit`，类型错误会中断构建，dev 能跑不代表能构建。
 
 `pnpm typecheck` 单独跑类型检查定位报错；升级依赖后出现的类型错误，优先对照 continew-admin-ui 仓库同版本代码修复，不要加 `// @ts-ignore` 绕过。
-
-## 相关源码
-
-- [continew-server/src/main/resources/config/](https://github.com/continew-org/continew-admin/tree/dev/continew-server/src/main/resources/config)
-- [continew-admin-ui/.env.development](https://github.com/continew-org/continew-admin-ui/blob/dev/.env.development)
-- [continew-admin-ui/vite.config.ts](https://github.com/continew-org/continew-admin-ui/blob/dev/vite.config.ts)

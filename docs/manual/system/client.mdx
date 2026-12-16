@@ -60,10 +60,3 @@ Refresh Token 是 4.2 引入的双令牌机制（`continew-starter-auth-refresh-
 <Callout type="warn">
 `max_login_count` 只在允许并发且 Sa-Token 未开 `is-share` 时生效，admin 默认 `sa-token.is-share: false`，满足条件。溢出下线方式留空时超过上限的新登录会被直接拒绝。
 </Callout>
-
-## 相关源码
-
-- [ClientController](https://github.com/continew-org/continew-admin/blob/dev/continew-system/src/main/java/top/continew/admin/system/controller/ClientController.java)（/system/client 接口）
-- [ClientReq](https://github.com/continew-org/continew-admin/blob/dev/continew-system/src/main/java/top/continew/admin/system/model/req/ClientReq.java)（字段校验规则）
-- [AuthTypeEnum](https://github.com/continew-org/continew-admin/blob/dev/continew-system/src/main/java/top/continew/admin/auth/enums/AuthTypeEnum.java)（认证方式枚举）
-- [前端页面 src/views/system/config/client](https://github.com/continew-org/continew-admin-ui/tree/dev/src/views/system/config/client)

@@ -90,10 +90,3 @@ const queryFormColumns: ColumnItem[] = [
 ## 选用建议
 
 新页面优先复用既有组合而不是重写：`GiPageLayout` + `GiForm` + `GiTable` 覆盖九成列表页；左树右表结构用 `GiPageLayout` 的 `#left` 插槽放树组件（参考用户管理页）；详情展示用抽屉（`a-drawer`）而非新路由页，配合路由 `meta.activeMenu` 保持父菜单高亮。通用性足够的新组件放进 `src/components/` 并按 `Gi` 前缀命名，一次性组件留在页面目录的 `components/` 下（动态路由扫描会剔除页面内 `components` 目录，见 [路由与页签](./route)）。
-
-## 相关源码
-
-- [src/components/GiTable](https://github.com/continew-org/continew-admin-ui/tree/dev/src/components/GiTable)：表格封装
-- [src/components/GiForm](https://github.com/continew-org/continew-admin-ui/tree/dev/src/components/GiForm)：配置驱动表单
-- [src/components](https://github.com/continew-org/continew-admin-ui/tree/dev/src/components)：全部组件目录
-- [src/views/system/user/index.vue](https://github.com/continew-org/continew-admin-ui/blob/dev/src/views/system/user/index.vue)：GiTable + GiForm + GiCell 组合的完整参考实现

@@ -16,7 +16,7 @@ icon: Rocket
 | Maven | 3.9.16 | 后端构建，仓库自带 `mvnw`，无需单独安装（enforcer 锁定 3.9.x，Maven 4 未适配） |
 | Node.js | 22 | 前端运行与构建（前端 CI 以 Node 22 为基线） |
 | pnpm | 9.3.0 | 前端包管理（`packageManager` 字段已锁定，`corepack enable` 后自动使用） |
-| MySQL | 8.0.42 | 业务数据库（也支持 PostgreSQL，脚本在 `db/changelog/postgresql`，切换步骤见[部署](/docs/admin/reference/deployment)） |
+| MySQL | 8.0.42 | 业务数据库（也支持 PostgreSQL，脚本在 `db/changelog/postgresql`） |
 | Redis | 7.2.8 | 缓存、会话、验证码、限流共用 |
 
 开始前先建库。表结构和初始数据由 Liquibase 在首次启动时自动初始化，不需要手工执行任何 SQL。
@@ -34,10 +34,10 @@ CREATE DATABASE continew_admin DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_gen
 <Steps>
 <Step>
 
-克隆后端仓库。正式做业务开发建议使用最新稳定版 tag（见 [GitHub Releases](https://github.com/continew-org/continew-admin/releases)）；想跟进未发布能力再用 dev 分支，跟进前的风险评估见[升级指南](/docs/admin/guide/upgrade)。
+克隆后端仓库。正式做业务开发建议使用最新稳定版 tag（见 GitHub Releases）；想跟进未发布能力再用 dev 分支，跟进前的风险评估见[升级指南](/docs/admin/guide/upgrade)。
 
 ```bash
-git clone https://github.com/continew-org/continew-admin.git
+git clone <后端仓库地址>
 ```
 
 </Step>
@@ -84,7 +84,7 @@ IDEA 用户在运行配置的 Environment variables 里追加即可。Redis 没�
 克隆并安装依赖：
 
 ```bash
-git clone https://github.com/continew-org/continew-admin-ui.git
+git clone <前端仓库地址>
 cd continew-admin-ui
 pnpm install
 ```
@@ -123,7 +123,7 @@ Liquibase 初始化数据内置两个账号（`db/changelog/mysql/main_data.sql`
 | `test` | `test123` | 测试账号 |
 
 <Callout type="warn">
-这两个密码只适用于本地全新初始化的库。演示站的密码以演示页说明为准（可能被访客改过），生产环境首次登录后立即修改默认密码，并参考[部署](/docs/admin/reference/deployment)的生产检查清单。
+这两个密码只适用于本地全新初始化的库。演示站的密码以演示页说明为准（可能被访客改过），生产环境首次登录后立即修改默认密码。
 </Callout>
 
 ## 接下来
@@ -132,11 +132,4 @@ Liquibase 初始化数据内置两个账号（`db/changelog/mysql/main_data.sql`
   <Card title="正式开发" description="从建表到页面可用，完整走一遍基于框架的业务开发。" href="/docs/admin/guide/first-feature" />
   <Card title="配置说明" description="配置文件的组织方式、环境变量注入与配置归属原则。" href="/docs/admin/configuration" />
   <Card title="功能手册" description="系统管理、多租户、任务调度、代码生成等内置功能的使用说明。" href="/docs/admin/manual/system" />
-  <Card title="快速部署" description="打包、Docker Compose 编排与 Nginx 配置，以及上线前检查清单。" href="/docs/admin/reference/deployment" />
 </Cards>
-
-## 相关源码
-
-- 后端仓库 [continew-org/continew-admin](https://github.com/continew-org/continew-admin/tree/dev)（启动类在 `continew-server/src/main/java/top/continew/admin/ContiNewAdminApplication.java`）
-- 前端仓库 [continew-org/continew-admin-ui](https://github.com/continew-org/continew-admin-ui/tree/dev)
-- 初始化数据脚本 [main_data.sql](https://github.com/continew-org/continew-admin/blob/dev/continew-server/src/main/resources/db/changelog/mysql/main_data.sql)

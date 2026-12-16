@@ -94,11 +94,3 @@ src/views/monitor/online/index.vue →  component 填 monitor/online/index
 </Callout>
 
 关闭页签的操作（关闭当前/其他/左侧/右侧/全部）都同步清理 `cacheList` 里对应的缓存项，下次再打开时页面是全新状态。
-
-## 相关源码
-
-- [src/router/guard.ts](https://github.com/continew-org/continew-admin-ui/blob/dev/src/router/guard.ts)：全局守卫与版本检测
-- [src/router/route.ts](https://github.com/continew-org/continew-admin-ui/blob/dev/src/router/route.ts)：静态路由定义
-- [src/stores/modules/route.ts](https://github.com/continew-org/continew-admin-ui/blob/dev/src/stores/modules/route.ts)：动态路由生成与格式化
-- [src/stores/modules/tabs.ts](https://github.com/continew-org/continew-admin-ui/blob/dev/src/stores/modules/tabs.ts)：页签与缓存管理
-- [MenuController.java](https://github.com/continew-org/continew-admin/blob/dev/continew-system/src/main/java/top/continew/admin/system/controller/MenuController.java)：菜单与路由数据的后端来源

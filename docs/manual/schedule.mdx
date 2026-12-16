@@ -16,8 +16,6 @@ description: 任务调度模块基于 Snail Job 实现分布式任务调度，�
 
 仓库提供 `continew-extension-schedule-server` 模块作为本地开发用的调度中心，启动类 `ScheduleServerApplication` 继承 Snail Job 官方的 `SnailJobServerApplication`，通过 Liquibase 独立 changelog 初始化 `sj_*` 表，数据默认落在 `continew_admin_job` 库。dev 环境 Web 端口 8001、通讯端口 17888，prod 环境 Web 端口 18001。生产部署也可以按 Snail Job 官方文档搭建服务端，二者等价。
 
-Docker Compose 部署时 `docker-compose.yml` 已包含 `schedule-server` 服务（镜像 `schedule-server:1.8.0`），与主服务同网编排。
-
 业务服务侧的连接配置（`application-dev.yml` 节选）。
 
 ```yaml
@@ -60,10 +58,3 @@ prod 环境 `SCHEDULE_PASSWORD` 与 `SCHEDULE_TOKEN` 无默认值，必须由环
 <Callout type="info">
 任务日志页面拉取的是调度服务端的执行日志，与「系统监控 → 系统日志」中记录的管理操作日志（登录、新增任务等）是两个来源。
 </Callout>
-
-## 相关源码
-
-- [JobController.java](https://github.com/continew-org/continew-admin/blob/dev/continew-plugin/continew-plugin-schedule/src/main/java/top/continew/admin/schedule/controller/JobController.java) 与 [JobLogController.java](https://github.com/continew-org/continew-admin/blob/dev/continew-plugin/continew-plugin-schedule/src/main/java/top/continew/admin/schedule/controller/JobLogController.java)：任务与任务日志 API
-- [SnailJobConfiguration.java](https://github.com/continew-org/continew-admin/blob/dev/continew-plugin/continew-plugin-schedule/src/main/java/top/continew/admin/schedule/config/SnailJobConfiguration.java)：客户端装配与日志上报
-- [ScheduleServerApplication.java](https://github.com/continew-org/continew-admin/blob/dev/continew-extension/continew-extension-schedule-server/src/main/java/top/continew/admin/extension/scheduling/ScheduleServerApplication.java)：调度服务端启动类
-- [continew-admin-ui/src/views/schedule/](https://github.com/continew-org/continew-admin-ui/tree/dev/src/views/schedule)：前端页面

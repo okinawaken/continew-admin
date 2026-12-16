@@ -55,10 +55,3 @@ description: 代码生成器读取数据表元数据，按 15 个 FreeMarker 模
 <Callout type="info">
 「生成」按 `user.dir` 拼相对路径写入文件，要求以后端工程根目录为工作目录启动服务，且前端工程目录与后端保持仓库约定的相对位置。仅做评审或跨机交付时用「下载」更稳妥。
 </Callout>
-
-## 相关源码
-
-- [GeneratorController.java](https://github.com/continew-org/continew-admin/blob/dev/continew-plugin/continew-plugin-generator/src/main/java/top/continew/admin/generator/controller/GeneratorController.java)：代码生成 API
-- [templates/](https://github.com/continew-org/continew-admin/tree/dev/continew-plugin/continew-plugin-generator/src/main/resources/templates)：15 个 FreeMarker 模板
-- [application-generator.yml](https://github.com/continew-org/continew-admin/blob/dev/continew-server/src/main/resources/config/application-generator.yml)：模板登记、类型映射与排除表配置
-- [continew-admin-ui/src/views/code/generator/](https://github.com/continew-org/continew-admin-ui/tree/dev/src/views/code/generator)：前端页面

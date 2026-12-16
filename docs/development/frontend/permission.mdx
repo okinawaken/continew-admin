@@ -84,10 +84,3 @@ import has from '@/utils/has'
 前端权限控制只做展示层裁剪，真正的鉴权在后端：CRUD 控制器的 `BaseController.preHandle` 会按请求方法与路径自动生成权限码并校验（如 `POST /system/user` 对应 `system:user:create`）。两边约定同一套权限码，新增 CRUD 页面时照 `模块:资源:动作` 的格式给按钮加指令即可，不需要额外注册。
 
 权限数据在 Pinia 里持久化到 `localStorage`（`user` store 只持久化 `roles`、`permissions`、`pwdExpiredShow`），登出或会话失效时清理。
-
-## 相关源码
-
-- [src/directives/permission/hasPerm.ts](https://github.com/continew-org/continew-admin-ui/blob/dev/src/directives/permission/hasPerm.ts)：`v-permission` 指令实现
-- [src/directives/permission/hasRole.ts](https://github.com/continew-org/continew-admin-ui/blob/dev/src/directives/permission/hasRole.ts)：`v-role` 指令实现
-- [src/utils/has.ts](https://github.com/continew-org/continew-admin-ui/blob/dev/src/utils/has.ts)：编程式权限判断
-- [src/views/system/user/index.vue](https://github.com/continew-org/continew-admin-ui/blob/dev/src/views/system/user/index.vue)：指令与编程式混用的完整页面示例

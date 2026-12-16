@@ -54,10 +54,3 @@ description: 公告的草稿、定时发布与状态流转，以及系统消息�
 ## 用户侧入口
 
 用户在消息中心的「公告」页签查看公告列表与详情，接口走 `/user/message/notice`（`UserMessageController`）。查询详情时自动写入已读记录；`GET /user/message/notice/unread/{method}` 返回指定通知方式下的未读公告 ID，登录弹窗方式据此弹窗。
-
-## 相关源码
-
-- [NoticeController](https://github.com/continew-org/continew-admin/blob/dev/continew-system/src/main/java/top/continew/admin/system/controller/NoticeController.java)（/system/notice 接口）
-- [NoticeServiceImpl](https://github.com/continew-org/continew-admin/blob/dev/continew-system/src/main/java/top/continew/admin/system/service/impl/NoticeServiceImpl.java)（发布与状态流转）
-- [NoticeMethodEnum](https://github.com/continew-org/continew-admin/blob/dev/continew-system/src/main/java/top/continew/admin/system/enums/NoticeMethodEnum.java) / [NoticeScopeEnum](https://github.com/continew-org/continew-admin/blob/dev/continew-system/src/main/java/top/continew/admin/system/enums/NoticeScopeEnum.java)（通知方式与范围枚举）
-- [前端页面 src/views/system/notice](https://github.com/continew-org/continew-admin-ui/tree/dev/src/views/system/notice)
