@@ -1,21 +1,7 @@
-/*
- * Copyright (c) 2022-present Charles7c Authors. All Rights Reserved.
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *     http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 
 package top.continew.admin.schedule.controller;
 
+import cn.hutool.core.convert.Convert;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -42,8 +28,7 @@ public class DefaultController {
     @RequestMapping(value = "/**",
         method = {RequestMethod.GET, RequestMethod.POST, RequestMethod.PUT,
             RequestMethod.DELETE, RequestMethod.PATCH})
-    public R error() {
-        return R.fail(String.valueOf(HttpStatus.INTERNAL_SERVER_ERROR
-            .value()), "任务模块已禁用，请于对应环境配置文件中配置 snail-job.enabled 为 true 进行启用");
+    public R<?> error() {
+        return R.fail(Convert.toStr(HttpStatus.INTERNAL_SERVER_ERROR.value()), "任务模块已禁用，请在配置文件中配置 snail-job.enabled 为 true 进行启用");
     }
 }

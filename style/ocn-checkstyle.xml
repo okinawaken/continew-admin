@@ -109,7 +109,7 @@
             <property name="period" value=""/>
         </module>
         <!-- JavadocParagraph disabled for backward compatibility with existing code style -->
-        <!-- The rule became stricter in Checkstyle 11.0, enable it when refactoring javadoc -->
+        <!-- The rule became stricter in Checkstyle 11.0, enable it when refactoring Javadoc -->
         <!--<module name="JavadocParagraph"/>-->
         <module name="NonEmptyAtclauseDescription">
             <property name="javadocTokens" value="PARAM_LITERAL"/>

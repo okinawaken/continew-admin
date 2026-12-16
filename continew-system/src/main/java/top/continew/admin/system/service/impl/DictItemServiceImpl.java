@@ -1,18 +1,3 @@
-/*
- * Copyright (c) 2022-present Charles7c Authors. All Rights Reserved.
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *     http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 
 package top.continew.admin.system.service.impl;
 
@@ -60,7 +45,7 @@ public class DictItemServiceImpl extends
     implements DictItemService {
 
     private final ApplicationProperties applicationProperties;
-    private static final Map<String, List<LabelValueResp>> ENUM_DICT_CACHE =
+    private static final Map<String, List<LabelValueResp<?>>> ENUM_DICT_CACHE =
         new ConcurrentHashMap<>();
 
     @Override
@@ -76,7 +61,7 @@ public class DictItemServiceImpl extends
     }
 
     @Override
-    public List<LabelValueResp> listByDictCode(String dictCode) {
+    public List<LabelValueResp<?>> listByDictCode(String dictCode) {
         return Optional.ofNullable(ENUM_DICT_CACHE.get(dictCode.toLowerCase()))
             .orElseGet(() -> baseMapper.listByDictCode(dictCode));
     }
@@ -116,14 +101,14 @@ public class DictItemServiceImpl extends
      * @param enumClass 枚举类型
      * @return 枚举字典
      */
-    private List<LabelValueResp> toEnumDict(Class<?> enumClass) {
+    private List<LabelValueResp<?>> toEnumDict(Class<?> enumClass) {
         Object[] enumConstants = enumClass.getEnumConstants();
         if (ArrayUtil.isEmpty(enumConstants)) {
             return List.of();
         }
-        return Arrays.stream(enumConstants).map(e -> {
-            BaseEnum baseEnum = (BaseEnum) e;
-            return new LabelValueResp(baseEnum.getDescription(), baseEnum.getValue(),
+        return Arrays.stream(enumConstants).<LabelValueResp<?>>map(e -> {
+            BaseEnum<?> baseEnum = (BaseEnum<?>) e;
+            return new LabelValueResp<Object>(baseEnum.getDescription(), baseEnum.getValue(),
                 baseEnum.getColor());
         }).toList();
     }
@@ -136,7 +121,7 @@ public class DictItemServiceImpl extends
         Set<Class<?>> classSet =
             ClassUtil.scanPackageBySuper(applicationProperties.getBasePackage(), BaseEnum.class);
         for (Class<?> cls : classSet) {
-            List<LabelValueResp> value = this.toEnumDict(cls);
+            List<LabelValueResp<?>> value = this.toEnumDict(cls);
             if (CollUtil.isEmpty(value)) {
                 continue;
             }

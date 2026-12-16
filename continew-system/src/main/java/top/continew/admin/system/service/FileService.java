@@ -1,18 +1,3 @@
-/*
- * Copyright (c) 2022-present Charles7c Authors. All Rights Reserved.
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *     http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 
 package top.continew.admin.system.service;
 
@@ -32,7 +17,6 @@ import top.continew.starter.data.service.IService;
 import top.continew.starter.storage.domain.model.resp.FileInfo;
 
 import java.io.File;
-import java.io.IOException;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -50,9 +34,8 @@ public interface FileService
      *
      * @param file 文件信息
      * @return 文件信息
-     * @throws IOException /
      */
-    default FileInfo upload(MultipartFile file) throws IOException {
+    default FileInfo upload(MultipartFile file) {
         return upload(file, getDefaultParentPath(), null);
     }
 
@@ -62,9 +45,8 @@ public interface FileService
      * @param file       文件信息
      * @param parentPath 上级目录
      * @return 文件信息
-     * @throws IOException /
      */
-    default FileInfo upload(MultipartFile file, String parentPath) throws IOException {
+    default FileInfo upload(MultipartFile file, String parentPath) {
         return upload(file, StrUtil.blankToDefault(parentPath, getDefaultParentPath()), null);
     }
 
@@ -75,9 +57,8 @@ public interface FileService
      * @param parentPath  上级目录
      * @param storageCode 存储编码
      * @return 文件信息
-     * @throws IOException /
      */
-    FileInfo upload(MultipartFile file, String parentPath, String storageCode) throws IOException;
+    FileInfo upload(MultipartFile file, String parentPath, String storageCode);
 
     /**
      * 上传到指定存储（支持上传任务 ID 追踪进度）
@@ -87,12 +68,11 @@ public interface FileService
      * @param storageCode  存储编码
      * @param uploadTaskId 上传任务 ID
      * @return 文件信息
-     * @throws IOException /
      */
     default FileInfo upload(MultipartFile file,
         String parentPath,
         String storageCode,
-        String uploadTaskId) throws IOException {
+        String uploadTaskId) {
         return upload(file, parentPath, storageCode);
     }
 
@@ -101,9 +81,8 @@ public interface FileService
      *
      * @param file 文件信息
      * @return 文件信息
-     * @throws IOException /
      */
-    default FileInfo upload(File file) throws IOException {
+    default FileInfo upload(File file) {
         return upload(file, getDefaultParentPath(), null);
     }
 
@@ -113,9 +92,8 @@ public interface FileService
      * @param file       文件信息
      * @param parentPath 上级目录
      * @return 文件信息
-     * @throws IOException /
      */
-    default FileInfo upload(File file, String parentPath) throws IOException {
+    default FileInfo upload(File file, String parentPath) {
         return upload(file, StrUtil.blankToDefault(parentPath, getDefaultParentPath()), null);
     }
 
@@ -126,9 +104,8 @@ public interface FileService
      * @param parentPath  上级目录
      * @param storageCode 存储编码
      * @return 文件信息
-     * @throws IOException /
      */
-    FileInfo upload(File file, String parentPath, String storageCode) throws IOException;
+    FileInfo upload(File file, String parentPath, String storageCode);
 
     /**
      * 创建目录

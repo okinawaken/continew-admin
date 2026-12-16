@@ -47,7 +47,7 @@ CRUD 接口的权限码不需要手写注解也能出现在文档里。`NextDoc4
 
 手写的自定义接口用 `@SaCheckPermission` 标注后，NextDoc4j 的 Sa-Token 插件直接读取注解值展示，不需要额外配置。
 
-`NextDoc4jCustomPathFiltering` 做另一件事：把 `sa-token.extension.security.excludes` 的放行清单同步为文档排除路径，登录、验证码、静态资源等匿名端点不会出现在文档里。新增放行路径时只改 `application-dev.yml` / `application-prod.yml` 的 excludes 清单，文档侧自动跟随。
+`NextDoc4jCustomPathFiltering` 做另一件事：把 `sa-token.extension.security.excludes` 的放行清单同步为文档排除路径，登录、验证码、静态资源等匿名端点不会出现在文档里。新增放行路径时只改 `application.yml` 的 excludes 清单，文档侧自动跟随。
 
 ## 全局响应结构
 

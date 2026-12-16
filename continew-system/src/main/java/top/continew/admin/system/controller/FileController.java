@@ -1,18 +1,3 @@
-/*
- * Copyright (c) 2022-present Charles7c Authors. All Rights Reserved.
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *     http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 
 package top.continew.admin.system.controller;
 
@@ -51,7 +36,6 @@ import top.continew.starter.storage.domain.model.resp.FileInfo;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
-import java.io.IOException;
 
 /**
  * 文件管理 API
@@ -79,7 +63,6 @@ public class FileController
      * @param parentPath   上级目录
      * @param uploadTaskId 上传任务 ID
      * @return 文件上传响应参数
-     * @throws IOException /
      */
     @Operation(summary = "上传文件", description = "上传文件")
     @Parameter(name = "parentPath", description = "上级目录（默认：/yyyy/MM/dd）", example = "/",
@@ -88,7 +71,7 @@ public class FileController
     @PostMapping("/upload")
     public FileUploadResp upload(@NotNull(message = "文件不能为空") @RequestPart MultipartFile file,
         @RequestParam(required = false) String parentPath,
-        @RequestParam(required = false) String uploadTaskId) throws IOException {
+        @RequestParam(required = false) String uploadTaskId) {
         ValidationUtils.throwIf(file::isEmpty, "文件不能为空");
         FileInfo fileInfo = baseService.upload(file, parentPath, null, uploadTaskId);
         return FileUploadResp.builder()

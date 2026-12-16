@@ -39,15 +39,15 @@ Wrapper 首次运行要从 `repo.maven.apache.org` 下载 Maven 3.9.16，网络�
 
 按顺序排查。
 
-1. 确认 MySQL 已启动且监听 30000（dev 默认地址 `192.168.124.200:30000`）；
+1. 确认 MySQL 已启动且监听 30000（默认地址 `192.168.124.200:30000`）；
 2. 确认已创建数据库，默认库名 `continew_admin`，改名需同步改 `MYSQL_DATABASE`；
-3. dev 环境数据源默认账号 `root`，密码需通过 `MYSQL_ROOT_PASSWORD` 环境变量注入，不要直接改配置文件后再提交。
+3. 数据源默认账号 `root`，密码需通过 `MYSQL_ROOT_PASSWORD` 环境变量注入，不要直接改配置文件后再提交。
 
 ### 启动即报 Redis 连接失败
 
 报错特征为 `Unable to connect to Redis` 或 `ERR AUTH`。会话、缓存、验证码、限流都依赖 Redis，连不上就无法启动。
 
-确认 Redis 已启动且监听 30001（dev 默认地址 `192.168.124.200:30001`）；密码通过 `REDIS_PASSWORD` 环境变量注入（无密码时置空）；改了地址用 `REDIS_HOST`、`REDIS_PORT`、`REDIS_PASSWORD`、`REDIS_DATABASE` 覆盖。
+确认 Redis 已启动且监听 30001（默认地址 `192.168.124.200:30001`）；密码通过 `REDIS_PASSWORD` 环境变量注入（无密码时置空）；改了地址用 `REDIS_HOST`、`REDIS_PORT`、`REDIS_PASSWORD`、`REDIS_DATABASE` 覆盖。
 
 ### 启动报「Field 'xxx' doesn't have a default value」或表不存在
 
@@ -55,17 +55,17 @@ Wrapper 首次运行要从 `repo.maven.apache.org` 下载 Maven 3.9.16，网络�
 
 全新环境直接删库重建再启动，Liquibase 会从头执行；已有数据的库不要删，先核对 `DATABASECHANGELOG` 表执行记录，再对照仓库 `db/changelog` 目录手工补齐缺失变更。
 
-### prod 启动即失败，报占位符无法解析
+### 启动即失败，报占位符无法解析
 
-报错特征为 `Could not resolve placeholder 'ACCESS_TOKEN_JWT_SECRET'` 之类。prod 环境的核心凭据无默认值，这是有意设计，缺失即启动失败。
+报错特征为 `Could not resolve placeholder 'ACCESS_TOKEN_JWT_SECRET'` 之类。核心凭据无默认值，这是有意设计，缺失即启动失败。
 
 对照环境变量参考的凭据清单逐项注入，至少包括 `MYSQL_ROOT_PASSWORD`、`REDIS_PASSWORD`（无密码时置空）、`FIELD_ENCRYPT_PASSWORD`、`FIELD_ENCRYPT_PUBLIC_KEY`、`FIELD_ENCRYPT_PRIVATE_KEY`、`ACCESS_TOKEN_JWT_SECRET`、`REFRESH_TOKEN_SECRET`；启用任务调度还要 `SCHEDULE_PASSWORD`、`SCHEDULE_TOKEN`；设置 `JUSTAUTH_ENABLED=true` 后，只为实际使用的平台补 `JUSTAUTH_<平台>_CLIENT_ID` 与 `JUSTAUTH_<平台>_SECRET`。
 
 ### 任务调度相关报错
 
-prod 默认 `snail-job.enabled: true`，没部署调度中心时启动或访问任务管理会报连接失败。
+默认 `snail-job.enabled: true`，没部署调度中心时启动或访问任务管理会报连接失败。
 
-不用任务调度就在 prod 配置中把 `snail-job.enabled` 改为 `false`（dev 默认就是 `false`）；要启用就部署 `continew-extension/continew-extension-schedule-server`，并核对 `SCHEDULE_HOST`、`SCHEDULE_PORT`（默认 17888）与 OpenAPI 端口（prod 默认 18001）。
+不用任务调度就在 `application.yml` 中把 `snail-job.enabled` 改为 `false`；要启用就部署 `continew-extension/continew-extension-schedule-server`，并核对 `SCHEDULE_HOST`、`SCHEDULE_PORT`（默认 17888）与 `SCHEDULE_API_URL`（默认指向 18001 端口）。
 
 ## 登录
 
@@ -99,21 +99,21 @@ Access Token 只存内存，刷新依赖 Refresh Token 的 HttpOnly Cookie。Coo
 
 ## 端口
 
-### 8000 或 18000 被占用
+### 18000 被占用
 
-报错特征为 `Port 8000 was already in use`。dev 端口 8000，prod 端口 18000。
+报错特征为 `Port 18000 was already in use`。
 
-Windows 下 `netstat -ano | findstr :8000` 找到 PID 后在任务管理器结束；或修改对应 `application-*.yml` 的 `server.port`。改 dev 端口要同步改前端 `.env.development` 的 `VITE_API_BASE_URL`、`VITE_API_WS_URL`。
+Windows 下 `netstat -ano | findstr :18000` 找到 PID 后在任务管理器结束；或修改 `application.yml` 的 `server.port`。改端口要同步改前端 `.env.development` 的 `VITE_API_BASE_URL`、`VITE_API_WS_URL`。
 
 ### 前端 5173 能开但接口全 404 / 网络错误
 
-dev server 把 `VITE_API_PREFIX`（默认 `/dev-api`）代理到 `VITE_API_BASE_URL`（默认 `http://localhost:8000`）。后端没启动、端口改过、或代理目标写错，都会表现为页面正常、接口全挂。
+dev server 把 `VITE_API_PREFIX`（默认 `/dev-api`）代理到 `VITE_API_BASE_URL`。后端没启动、端口改过、或代理目标写错，都会表现为页面正常、接口全挂。
 
-先直接访问 `http://localhost:8000/v3/api-docs` 验证后端存活；再核对 `.env.development` 三个值与后端实际端口一致；改了 `.env` 要重启 dev server 才生效。
+先直接访问 `http://localhost:18000/captcha/image` 验证后端存活；再核对 `.env.development` 三个值与后端实际端口一致；改了 `.env` 要重启 dev server 才生效。
 
 ### WebSocket 连不上
 
-WebSocket 走 `/websocket` 路径，dev 直接连 `ws://localhost:8000`。经 Nginx 部署后连不上，基本是代理没转发 Upgrade 头。
+WebSocket 走 `/websocket` 路径，本地直连时为 `ws://localhost:18000`。经 Nginx 部署后连不上，基本是代理没转发 Upgrade 头。
 
 按后端站点配置确认 `proxy_http_version 1.1` 与 `Upgrade`、`Connection` 两个头已设置；前端 `VITE_API_WS_URL` 生产用 `wss://`。
 

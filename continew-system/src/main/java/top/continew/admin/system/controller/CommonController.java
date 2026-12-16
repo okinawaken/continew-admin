@@ -1,18 +1,3 @@
-/*
- * Copyright (c) 2022-present Charles7c Authors. All Rights Reserved.
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *     http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 
 package top.continew.admin.system.controller;
 
@@ -48,7 +33,6 @@ import top.continew.starter.log.annotation.Log;
 import top.continew.starter.storage.domain.model.resp.FileInfo;
 
 import jakarta.validation.constraints.NotNull;
-import java.io.IOException;
 import java.util.List;
 
 /**
@@ -80,7 +64,7 @@ public class CommonController {
     @Parameter(name = "parentPath", description = "上级目录", example = "/", in = ParameterIn.QUERY)
     @PostMapping("/file")
     public FileUploadResp upload(@RequestPart @NotNull(message = "文件不能为空") MultipartFile file,
-        @RequestParam(required = false) String parentPath) throws IOException {
+        @RequestParam(required = false) String parentPath) {
         ValidationUtils.throwIf(file::isEmpty, "文件不能为空");
         FileInfo fileInfo = fileService.upload(file, parentPath);
         return FileUploadResp.builder()
@@ -94,7 +78,7 @@ public class CommonController {
     @Operation(summary = "查询字典", description = "查询字典列表")
     @Parameter(name = "code", description = "字典编码", example = "notice_type", in = ParameterIn.PATH)
     @GetMapping("/dict/{code}")
-    public List<LabelValueResp> listDict(@PathVariable String code) {
+    public List<LabelValueResp<?>> listDict(@PathVariable String code) {
         return dictItemService.listByDictCode(code);
     }
 

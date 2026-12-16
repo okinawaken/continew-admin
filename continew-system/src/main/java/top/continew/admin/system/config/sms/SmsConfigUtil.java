@@ -1,31 +1,17 @@
-/*
- * Copyright (c) 2022-present Charles7c Authors. All Rights Reserved.
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *     http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 
 package top.continew.admin.system.config.sms;
 
 import cn.hutool.core.bean.BeanUtil;
+import cn.hutool.core.lang.TypeReference;
 import cn.hutool.core.map.MapUtil;
 import cn.hutool.core.util.StrUtil;
+import cn.hutool.json.JSONUtil;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 import org.dromara.sms4j.provider.config.BaseConfig;
 import org.dromara.sms4j.provider.factory.BaseProviderFactory;
 import org.dromara.sms4j.provider.factory.ProviderFactoryHolder;
 import top.continew.admin.system.model.resp.SmsConfigResp;
-import top.continew.starter.json.jackson.util.JsonUtils;
 
 import java.util.Map;
 
@@ -72,7 +58,10 @@ public class SmsConfigUtil {
             configInfo.put("maxRetries", smsConfig.getMaxRetries());
         }
         if (StrUtil.isNotBlank(smsConfig.getSupplierConfig())) {
-            configInfo.putAll(JsonUtils.toBean(smsConfig.getSupplierConfig(), Map.class));
+            Map<String, Object> supplierConfig = JSONUtil.toBean(smsConfig.getSupplierConfig(),
+                new TypeReference<>() {
+                }, false);
+            configInfo.putAll(supplierConfig);
         }
         return (BaseConfig) BeanUtil.toBean(configInfo, providerFactory.getConfigClass());
     }

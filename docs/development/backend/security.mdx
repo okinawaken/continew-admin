@@ -31,7 +31,7 @@ Refresh Token 的密钥来自独立环境变量 `REFRESH_TOKEN_SECRET`，配置�
 
 登录、注册、重置密码等接口不接收明文密码。前端用 RSA 公钥加密后传输，后端用 `SecureUtils.decryptPasswordByRsaPrivateKey` 以私钥解密，解密失败抛传入的错误信息（如「密码解密失败」）。部分设置新密码的场景（如 `UserController` 重置密码、`UserServiceImpl` 新增用户）用三参重载并传 `isVerifyPattern = true`，解密后顺带校验密码格式（8-32 位，字母与数字至少各一）；用户自助修改密码（`UserProfileController`）与租户重置管理员密码（`TenantController`）用两参重载。
 
-密钥对走 `continew-starter.encrypt.field` 配置，生产环境由 `FIELD_ENCRYPT_PUBLIC_KEY`、`FIELD_ENCRYPT_PRIVATE_KEY` 环境变量注入，dev 环境配置文件里有仅供本地使用的示例密钥。入库使用 BCrypt（`continew-starter.encrypt.password-encoder` 的 `algorithm: BCRYPT`），`PasswordEncoder.matches` 完成比对。
+密钥对走 `continew-starter.encrypt.field` 配置，由 `FIELD_ENCRYPT_PUBLIC_KEY`、`FIELD_ENCRYPT_PRIVATE_KEY` 环境变量注入。入库使用 BCrypt（`continew-starter.encrypt.password-encoder` 的 `algorithm: BCRYPT`），`PasswordEncoder.matches` 完成比对。
 
 ## 登录处理器
 

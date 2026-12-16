@@ -2,11 +2,18 @@
 spring:
   application:
     name: continew-admin-schedule-server
-  ## 环境配置
-  profiles:
-    # 启用的环境
-    active: dev
+  datasource:
+    url: jdbc:mysql://${MYSQL_HOST:192.168.124.200}:${MYSQL_PORT:30000}/${MYSQL_JOB_DATABASE:continew_admin_job}?serverTimezone=Asia/Shanghai&useSSL=true&useUnicode=true&characterEncoding=utf8&rewriteBatchedStatements=true&autoReconnect=true&allowPublicKeyRetrieval=true&nullCatalogMeansCurrent=true
+    username: ${MYSQL_ROOT_USER:root}
+    password: ${MYSQL_ROOT_PASSWORD}
 
---- ### 日志配置
-logging:
-  config: classpath:logback-spring.xml
+--- ### 服务器配置
+server:
+  port: 18001
+
+--- ### Snail Job 服务端配置
+snail-job:
+  # 日志保存时间（单位：天）
+  log-storage: 180
+  # 每批次拉取重试数据的大小
+  retry-pull-page-size: 100

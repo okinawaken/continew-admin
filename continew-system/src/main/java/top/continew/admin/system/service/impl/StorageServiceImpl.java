@@ -1,18 +1,3 @@
-/*
- * Copyright (c) 2022-present Charles7c Authors. All Rights Reserved.
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *     http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 
 package top.continew.admin.system.service.impl;
 
@@ -77,7 +62,7 @@ public class StorageServiceImpl extends
         storageType.validate(req);
         storageType.pretreatment(req);
         // 校验存储编码
-        this.checkCodeRepeat(req.getCode(), null);
+        this.checkCodeRepeat(req.getCode());
         // 需要独立操作来指定默认存储
         req.setIsDefault(false);
         // 加载存储引擎
@@ -407,12 +392,10 @@ public class StorageServiceImpl extends
      * 检查编码是否重复
      *
      * @param code 编码
-     * @param id   ID
      */
-    private void checkCodeRepeat(String code, Long id) {
+    private void checkCodeRepeat(String code) {
         CheckUtils.throwIf(baseMapper.lambdaQuery()
             .eq(StorageDO::getCode, code)
-            .ne(id != null, StorageDO::getId, id)
             .exists(), "编码为 [{}] 的存储配置已存在", code);
     }
 }

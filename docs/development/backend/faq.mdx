@@ -62,7 +62,7 @@ org.springframework.web.servlet.NoHandlerFoundException: No endpoint GET /xxx
 
 `@SaIgnore` 加在了方法上但接口仍走 `preHandle` 的 CRUD 校验，或放行路径没配进 `sa-token.extension.security.excludes`。`preHandle` 只在三种情况下跳过 CRUD 权限码校验：带 Sign 签名参数、`@SaIgnore` 标注、命中 excludes 清单。
 
-自定义接口（非 CRUD 方法）本来就不进 `preHandle` 的自动校验，这类接口缺的是 `@SaCheckPermission` 声明，补上即可；匿名接口把路径加进 `application-dev.yml` / `application-prod.yml` 的 excludes，两个环境要同步。
+自定义接口（非 CRUD 方法）本来就不进 `preHandle` 的自动校验，这类接口缺的是 `@SaCheckPermission` 声明，补上即可；匿名接口把路径加进 `application.yml` 的 excludes。
 
 ### 改了角色或权限后行为没变化
 

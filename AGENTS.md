@@ -1,32 +1,20 @@
 # AGENTS.md
 
-本文件为在本代码库中工作的 AI 编程智能体（DeepSeek Harness、Claude Code、Codex、Cursor 等）提供指引。
-
-## AI 贡献准则
-
-- **不得以 AI 身份在 Issue 或 PR 上发表评论**。讨论区只属于人类。
-- **先讨论再实现**：非平凡改动（如新功能、重构）开工前，先在 Issue 评论中与维护者就实现方向达成一致。
-- **第三方依赖版本不由本项目管理**：第三方依赖版本统一由父 POM（ContiNew Starter）的依赖管理供给，禁止在模块 POM 中硬编码版本号；升级基础能力通过更换 `continew-starter` parent 版本完成。
-- **内部模块依赖统一写 `${project.groupId}`**：模块 POM 中的内部依赖 groupId 一律使用 `${project.groupId}`，版本由根 POM `dependencyManagement`（`${revision}`）统一供给；`<parent>` 与项目自身坐标保持字面量。
-- **新增模块需在两处注册**：根 POM 的 `<modules>` 与根 POM `dependencyManagement`。
-- **数据库结构变更必须走 Liquibase**：新增或修改变更集后需在 `continew-server/src/main/resources/db/changelog/db.changelog-master.yaml` 登记，变更 SQL 统一放在 `mysql/` 目录。
-- **新增公共表需登记租户白名单**：不参与租户隔离的表必须加入 `continew-starter.tenant.ignore-tables` 配置。
-- **禁止硬编码敏感凭据**：密码、密钥、token 等不得硬编码进配置或源码。`application-prod.yml` 一律使用**无默认值**的环境变量占位符（如 `${MYSQL_ROOT_PASSWORD}`，未配置即启动失败，强制注入）；`application-dev.yml` 可保留本地示例默认值以保证开箱即用。新增凭据遵循同一模式。
-- **披露 AI 使用**：当提交中较大部分由 AI 生成时，请在 commit message 末尾追加 trailer，注明实际使用的智能体，例如：
-
-  ```
-  Assisted-by: DeepSeek Harness
-  ```
-
 ## 项目概述
 
-ContiNew Admin（Continue New Admin）是基于 ContiNew Starter 构建的多租户中后台管理系统框架，前后端分离：本仓库为后端（Spring Boot 3.5 / Java 17 的 Maven 多模块工程），前端为独立仓库 `continew-admin-ui`（Vue3 & Arco Design & TS & Vite）。**这是一个可运行的应用项目**（启动类 `top.continew.admin.ContiNewAdminApplication`，位于 continew-server 模块，默认 dev 环境端口 8000），而非类库。
+ContiNew Admin（Continue New Admin）是基于 ContiNew Starter 构建的多租户中后台管理系统框架。
 
-**当前版本**：4.2.0（`${revision}` 统一管理） | **主分支**：`main` | **Java**：JDK 17 | **构建**：Maven 3.9.16（`./mvnw`，Windows 为 `mvnw.cmd`）
+| 项目 | 说明 |
+|:-----|:-----|
+| 当前版本 | 4.2.0 |
+| 主分支 | `main` |
+| 运行环境 | Spring Boot 3.5 / JDK 17 |
+| 构建 | Maven 3.9.16（`./mvnw`，Windows 为 `mvnw.cmd`） |
+| 启动入口 | `continew-server` 模块的 `top.continew.admin.ContiNewAdminApplication` |
 
 ## 核心架构
 
-Maven 多模块工程，根 `pom.xml` 用 `flatten-maven-plugin` 统一 `${revision}` 版本。模块依赖自上而下（server 依赖 system，system 依赖 common）：
+Maven 多模块工程，根 `pom.xml` 通过 `flatten-maven-plugin` 统一管理 `${revision}` 版本。模块依赖自上而下：`continew-server` → `continew-system` → `continew-common`。
 
 | 模块 | 职责 |
 |:-----|:-----|
@@ -38,150 +26,108 @@ Maven 多模块工程，根 `pom.xml` 用 `flatten-maven-plugin` 统一 `${revis
 
 ### 关键机制
 
-- **内部 API 解耦**：业务模块将对其他模块暴露的公共业务定义为接口，放在 `continew-common` 的 `top.continew.admin.common.api` 包下，由对应 biz 模块的 `api/` 目录提供实现；其他模块依赖 common 的接口而非具体实现，避免循环依赖。新增跨模块调用时遵循此模式。
-- **CRUD 套件**：封装于 ContiNew Starter 的 `continew-starter-crud`。`BaseController<S, L, D, Q, C>` + `@CrudRequestMapping(value, api = {...})` 声明即可自动生成 CRUD 接口，`BaseController.preHandle` 根据 API 类型自动生成并校验权限码（如 `POST /system/user` → `system:user:create`）。
-- **数据填充**：`xxx/container/` 目录配置 Crane4j 容器，基于注解完成数据映射，减少单字段联表查询。
-- **多租户**：`continew-starter.tenant` 行级隔离（LINE），租户 ID 经 `X-Tenant-Id`/`X-Tenant-Code` 头传递，默认租户 `0`。
-- **认证与权限**：Sa-Token + JWT（Token 名 `Authorization`，jwt-simple 模式）；前端传入密码经 RSA 公钥加密，后端 `SecureUtils.decryptPasswordByRsaPrivateKey` 解密；数据权限由 `DataPermissionMapper` 提供。内置用户和角色不允许变更。
-- **缓存**：JetCache 二级缓存（Caffeine + Redisson），`broadcastChannel` 开启多 JVM 本地缓存失效广播。
-- **ID 生成**：CosID 雪花算法（`COSID`），租户编码生成器前缀 `T`。
-- **全局响应**：Graceful Response 统一封装，响应类 `top.continew.starter.web.model.R`。
-- **任务调度**：`continew-plugin-schedule` 通过 OpenAPI 对接 Snail Job 服务端，`snail-job.enabled` 在 dev 为 `false`（默认关闭）、prod 为 `true`。
+- **内部 API 解耦**：跨模块调用的公共业务定义为接口，放在 `continew-common` 的 `top.continew.admin.common.api` 包下，由对应业务模块的 `api/` 目录实现。调用方依赖接口而非实现，以避免循环依赖。
+- **CRUD 套件**：继承 `BaseController<S, L, D, Q, C>` 并声明 `@CrudRequestMapping(value, api = {...})`，即可自动生成 CRUD 接口。权限码按 API 类型自动生成并校验，如 `POST /system/user` → `system:user:create`。
+- **数据填充**：在 `container/` 目录配置 Crane4j 容器，基于注解完成数据映射。
+- **认证与权限**：Sa-Token + JWT（Token 名 `Authorization`）。密码经 RSA 公钥加密后传入，后端用 `SecureUtils.decryptPasswordByRsaPrivateKey` 解密。内置用户和角色不允许变更。
+- **多租户**：`continew-starter.tenant` 提供行级隔离，租户经 `X-Tenant-Id` / `X-Tenant-Code` 请求头传递，默认租户为 `0`。
+- **其他**：JetCache 二级缓存、CosID 雪花 ID、Graceful Response 统一响应（`top.continew.starter.web.model.R`）。任务调度由 `continew-plugin-schedule` 对接 Snail Job，默认开启（`snail-job.enabled: true`）。
 
 ### 分层目录约定
 
-每个业务功能按以下子包组织（参考 continew-system 的 auth/system 子包）：
+每个业务功能按以下子包组织（参考 `continew-system` 的 auth、system 子包）：
 
 | 子包 | 职责 |
-|:--|:--|
+|:-----|:-----|
 | `controller` | REST API |
 | `service` / `service.impl` | 业务接口与实现 |
-| `mapper` | MyBatis Plus Mapper（XML 统一放 `src/main/resources/mapper/`） |
+| `mapper` | MyBatis Plus Mapper（XML 统一放在 `src/main/resources/mapper/`） |
 | `model.entity` / `query` / `req` / `resp` | 实体 / 查询 / 请求 / 响应 |
-| `enums` / `constant` / `util` / `config` | 枚举 / 常量 / 工具 / 配置 |
+| `enums` / `constant` / `util` / `config` / `validation` | 枚举 / 常量 / 工具 / 配置 / 自定义校验 |
 | `container` | Crane4j 数据填充容器配置 |
-| `api` | 对外公共业务 API 实现（配合 common.api 接口） |
-| `validation` | 自定义校验注解/工具 |
+| `api` | 对外公共业务 API 实现（配合 `common.api` 中的接口） |
 
-## 构建与运行命令
-
-```bash
-# 完整构建（validate 阶段 Enforcer -> Spotless -> Checkstyle，编译 + 单元测试，verify 阶段 SpotBugs）
-./mvnw verify
-
-# 仅编译（含 validate 阶段三道门禁，不含 SpotBugs）——仅用于快速迭代，不可作为提交前自检
-./mvnw compile
-
-# 编译单个模块（含依赖模块）
-./mvnw -pl :continew-system -am compile
-
-# 自动修复格式（被 Spotless 门禁拦截时使用：格式化 + 清理无用 import）
-./mvnw spotless:apply
-
-# 打包（默认瘦包，依赖、配置外置，生产部署用）
-./mvnw package
-
-# 胖包打包（依赖、配置打入 jar）
-./mvnw clean package -P fat-jar
-
-# 清理所有 target 目录及 flatten 生成的 .flattened-pom.xml
-./mvnw clean
-```
-
-单元测试随 `./mvnw verify` 一并执行（`ContiNewAdminApplicationTests` 上下文加载测试依赖 MySQL/Redis 等基础设施，已在 surefire 中排除，待引入 Testcontainers 后随集成测试启用）。代码改动的验证方式是执行 `./mvnw verify` 确保门禁与单元测试全部通过。
-
-运行时配置通过环境变量注入，配置文件位于 `continew-server/src/main/resources/config/`（application.yml 通用，application-dev.yml / application-prod.yml 分环境）。
-
-- **非凭据项**（dev/prod 均有默认值）：`MYSQL_HOST`、`MYSQL_PORT`、`MYSQL_ROOT_USER`、`MYSQL_DATABASE`；`REDIS_HOST`、`REDIS_PORT`、`REDIS_DATABASE`；`SCHEDULE_HOST`、`SCHEDULE_PORT`、`SCHEDULE_USERNAME`、`SCHEDULE_NAMESPACE`、`SCHEDULE_GROUP`；`JUSTAUTH_*`（默认空，启用第三方登录时按平台注入）。
-- **凭据项**：**prod 一律无默认值、必须注入，缺失即启动失败**：`MYSQL_ROOT_PASSWORD`（数据库密码）、`REDIS_PASSWORD`（Redis 密码，无密码时可置空）、`ACCESS_TOKEN_JWT_SECRET`（Access Token JWT 密钥）、`REFRESH_TOKEN_SECRET`（Refresh Token 签名密钥，禁止与前者复用）、`FIELD_ENCRYPT_PASSWORD`（字段加密 AES 密钥）、`FIELD_ENCRYPT_PUBLIC_KEY` / `FIELD_ENCRYPT_PRIVATE_KEY`（字段加密 RSA 密钥对）；`SCHEDULE_PASSWORD`、`SCHEDULE_TOKEN`（Snail Job 控制台密码与接入组 token，prod 默认 `snail-job.enabled: true`，启用调度时必填）。dev 的 `MYSQL_ROOT_PASSWORD` 与 `REDIS_PASSWORD` 同样没有默认值，本地启动需自行注入；其余凭据在 dev 配置文件中有固定示例值（`ACCESS_TOKEN_JWT_SECRET`、`REFRESH_TOKEN_SECRET` 由 `application-dev.yml` 覆盖，`FIELD_ENCRYPT_*` 直接写示例密钥，`SCHEDULE_PASSWORD`、`SCHEDULE_TOKEN` 带示例默认值）。
+## 开发流程
 
 ### 提交前门禁（必须通过）
 
-提交 Java 代码前，AI 智能体**必须**让门禁通过：
+改动 Java 源码或 POM 后，提交前必须让 `./mvnw verify` 全部通过。门禁依次为：
 
-1. 执行 `./mvnw verify`。门禁依次为：validate 阶段的 **Enforcer**（构建环境与依赖合规）、**Spotless check**（代码格式）、**Checkstyle**（代码规范），编译后 test 阶段的**单元测试**，以及 verify 阶段的 **SpotBugs**（字节码缺陷），任一不通过都会直接构建失败。
-2. 若被 Spotless 拦截，执行 `./mvnw spotless:apply` 自动修复，然后再执行一次 `./mvnw verify` 确认通过。
-3. 全部门禁与单元测试通过后才能提交。
+| 阶段 | 门禁 | 检查内容 |
+|:-----|:-----|:-----|
+| validate | **Enforcer** | 构建环境与依赖合规 |
+| validate | **Spotless check** | 代码格式 |
+| validate | **Checkstyle** | 代码规范 |
+| test | **单元测试** | 运行单元测试 |
+| verify | **SpotBugs** | 字节码缺陷 |
 
-> **无需跑门禁**：四道静态门禁与单元测试只作用于 Java 源码与 POM。仅改文档（`*.md`）、运行时配置（`application*.yml`、`*.properties`）或脚本时，不触发任何门禁，可直接提交，无需执行 `./mvnw verify`。
+- 被 Spotless 拦截时，执行 `./mvnw spotless:apply` 自动修复，再重新执行 `./mvnw verify`。不要用 IDE 格式化或 `git diff --check` 替代。
+- 只改动 `*.md`、`application*.yml`、`*.properties` 或脚本时，无需执行 `./mvnw verify`。
+- `ContiNewAdminApplicationTests` 依赖 MySQL/Redis，已排除在单元测试之外。
 
-构建过程**不会修改任何源码文件**；`spotless:apply` 是唯一会修改源码的命令。不要用 IDE 格式化或 `git diff --check` 替代 Spotless 门禁——IDE 格式化引擎是另一套实现，可能放行项目格式化器拒绝的代码。
+### 常用命令
 
-> **Windows 注意**：提交前执行 `./mvnw verify` 后勿再在 IDE 中打开代码窗口，避免不同 IDE 配置导致的格式差异。
+```bash
+./mvnw verify                              # 提交前门禁
+./mvnw spotless:apply                      # 自动修复格式：格式化 + 清理无用 import
+./mvnw compile                             # 仅编译（含 validate 三道门禁，不含单元测试与 SpotBugs），只用于快速迭代
+./mvnw -pl :continew-system -am compile    # 编译单个模块（含依赖模块）
+./mvnw package                             # 打包（默认瘦包，依赖、配置外置，生产部署用）
+./mvnw clean package -P fat-jar            # 胖包打包（依赖、配置打入 jar）
+./mvnw clean                               # 清理所有 target 目录及 flatten 生成的 .flattened-pom.xml
+```
+
+运行时配置位于 `continew-server/src/main/resources/config/application.yml`，通过环境变量注入，变量清单见 [`docs/reference/environment.mdx`](docs/reference/environment.mdx)。项目不区分环境，只有这一套按生产标准编写的配置。
 
 ## 代码风格
 
-遵循**阿里巴巴《Java 开发手册(黄山版)》**（P3C）。全部风格配置集中于 `style/` 目录（OCN-CodeStyle，基于 Apache Nacos 社区代码风格调整，OpenContiNew 社区各项目通用）：
+遵循**阿里巴巴《Java 开发手册(黄山版)》**（P3C），规则配置集中在 `style/` 目录，说明见 [`style/STYLE.md`](style/STYLE.md)。
 
-- Eclipse Formatter 配置（唯一事实源，Spotless 使用）：[`style/ocn-eclipse-formatter.xml`](style/ocn-eclipse-formatter.xml)
-- IDEA 代码风格（近似映射）：[`style/ocn-idea-code-style.xml`](style/ocn-idea-code-style.xml)
-- Checkstyle 规则：[`style/ocn-checkstyle.xml`](style/ocn-checkstyle.xml)
-- 风格说明与 IDE 配置指引：[`style/STYLE.md`](style/STYLE.md)
-
-### AI 智能体关键规则
-
-| 规则 | 值 |
-|------|-----|
+| 规则 | 要求 |
+|:-----|:-----|
 | 缩进 | **4 空格**（禁用 Tab），续行缩进 4 空格 |
-| 行宽 | 最多 **100 字符**（由 Spotless 的 Eclipse 格式化器 `lineSplit=100` 强制；Checkstyle `LineLength` 设为 150 仅作兜底） |
-| 星号导入 | **禁止**（`AvoidStarImport`），包括静态星导入 |
-| 无用 import | **禁止**（`spotless:apply` 自动清理） |
-| import 顺序 | 静态导入置顶，第三方组居中，JDK 平台组（java/javax/jakarta）收尾；组内按字典序（不含尾部分隔符比较，短前缀在前）、组间空行分隔（`CustomImportOrder` 强制，Spotless 不做排序） |
-| 大括号 | `if/else/for/while/do-while` 必须加大括号（`NeedBraces`） |
-| 空行 | 连续空行最多保留 1 行（`EmptyLineSeparator`） |
-| 类注释 | 必须包含 `@author` 与 `@since` 标签（`@author` 由 `JavadocType` 强制，`@since` 为约定）；公共方法需有 Javadoc |
-| @since 取值 | 标注**当前形态首次发布的版本**（如 `@since 3.3.0`），禁止日期；新类取当前开发版本（如 `4.2.0`）；类发布后新增的 public/protected 方法在方法 Javadoc 补方法级 `@since`（存量不补，private 不标）；迁移或删除后重加的类按"宁新勿旧"取最新形态的版本 |
-| @author 署名 | 类级必填：创建者一行在前，实质贡献者（新功能/核心重构/关键修复）按贡献顺序追加；**方法级禁止**（第三方改编代码的来源署名除外，如 Hutool 的 `Looly`/`looly`，保留以示出处）；AI 辅助创建或重写的类，`@author` 仍署**使用该 AI 的用户**（提交作者本人），AI 辅助信息只体现在 commit trailer `Assisted-by`，不进入源码署名 |
-| 重载方法 | 同一组重载必须相邻声明（`OverloadMethodsDeclarationOrder`） |
-| 内联全限定名 | **禁止**（`InlineFullyQualifiedName`：与依赖库同名时应调整类名，而非内联全限定名绕过） |
-| 格式化豁免 | `// @formatter:off` 与 `// @formatter:on` 之间的代码不参与格式化 |
-| 命名 | `style/` 配置文件与 agent 技能统一使用 `ocn-` 前缀（OCN = OpenContiNew） |
+| 行宽 | 最多 **100 字符** |
+| 大括号 | `if/else/for/while/do-while` 必须加大括号 |
+| import | 禁止星号导入和无用 import；顺序为静态导入、第三方、JDK 平台（java/javax/jakarta），各组之间空一行 |
+| 内联全限定名 | **禁止**。与依赖库同名时应调整类名 |
+| 命名 | `style/` 配置文件与 agent 技能统一用 `ocn-` 前缀（OCN = OpenContiNew） |
+
+### 注释与署名
+
+- 类注释必须包含 `@author` 与 `@since`，公共方法需有 Javadoc。
+- **`@since`**：标注当前形态首次发布的版本（如 `@since 4.2.0`），禁止使用日期。新类取当前开发版本；类发布后新增的 public/protected 方法在方法 Javadoc 中补方法级 `@since`，private 方法不标。
+- **`@author`**：类级必填，创建者在前，实质贡献者按贡献顺序追加；方法级禁止署名（第三方改编代码的来源署名除外）。AI 辅助创建的类，`@author` 仍署提交作者本人，不署 AI。
 
 ### Lombok 约定
 
-`lombok.config` 全局配置：继承场景自动应用 `@EqualsAndHashCode(callSuper = true)` 和 `@ToString(callSuper = true)`；日志统一用 `@Slf4j`。
+`lombok.config` 全局配置：继承场景自动应用 `@EqualsAndHashCode(callSuper = true)` 和 `@ToString(callSuper = true)`；日志统一使用 `@Slf4j`。
 
-## PR 约定
+## 工程约定
 
-所有 PR 必须提交到 `main` 分支。请基于目标分支创建特性分支（如 `feat/new-feature`），不要直接修改源分支。
+- **依赖版本**：第三方依赖版本由父 POM（ContiNew Starter）统一供给，禁止在模块 POM 中硬编码版本号。
+- **内部依赖**：模块 POM 中内部依赖的 groupId 写 `${project.groupId}`，版本由根 POM 的 `dependencyManagement` 统一供给。新增模块需在根 POM 的 `<modules>` 和 `dependencyManagement` 两处注册。
+- **数据库变更**：必须走 Liquibase，在 `continew-server/src/main/resources/db/changelog/db.changelog-master.yaml` 登记，SQL 放在 `mysql/` 目录。不参与租户隔离的新表需加入 `continew-starter.tenant.ignore-tables` 配置。
+- **凭据**：禁止硬编码密码、密钥、token。配置一律使用无默认值的环境变量占位符（如 `${MYSQL_ROOT_PASSWORD}`），未配置即启动失败。
 
-**提交格式**：[Conventional Commits（约定式提交）1.0.0](https://www.conventionalcommits.org/zh-hans/v1.0.0/)规范，`<类型>[可选作用域]: <描述>`，破坏性变更在类型或作用域后追加 `!`，如 `feat(system): 新增 xxx`、`feat!:`。
+## AI 协作准则
 
-**提交前检查**：
+- 不得以 AI 身份在 Issue 或 PR 上发表评论。
+- 非平凡改动（如新功能、重构）开工前，先在 Issue 评论中与维护者就实现方向达成一致。
+- 提交中较大部分由 AI 生成时，在 commit message 末尾追加 trailer 注明实际使用的智能体，例如 `Assisted-by: DeepSeek Harness`。
 
-```bash
-./mvnw verify     # 四道静态门禁与单元测试必须全部通过（被 Spotless 拦截时使用 ./mvnw spotless:apply）
-```
+## PR 与提交约定
 
-## 安全漏洞
-
-不得通过 GitHub Issue 报告安全漏洞。请使用 GitHub 私有漏洞报告。
+- PR 一律以 `main` 为目标分支，请基于 `main` 创建特性分支（如 `feat/new-feature`），不要直接在 `main` 上提交改动。
+- 提交格式遵循 [Conventional Commits 1.0.0](https://www.conventionalcommits.org/zh-hans/v1.0.0/)：`<类型>[可选作用域]: <描述>`，破坏性变更在类型或作用域后追加 `!`，如 `feat(system): 新增 xxx`。
 
 ## 文档（docs/）
 
-本仓库 `docs/` 目录是 ContiNew Admin（含前端 continew-admin-ui）文档的**权威源**。AI 智能体被指派编写或更新本文档时，**在此目录工作**。以下为关键约定。
+`docs/` 是 ContiNew Admin 文档的**权威源**，编写或更新文档时在此目录工作。
 
-### 目录与结构
-
-- **「介绍」分组置顶**：`index.mdx`（快速开始，icon Rocket）+ `configuration.mdx`（配置说明，icon Settings），两页带 icon，构成学习路径前两步。
-- **双视角叙事路径**：`manual/`（功能手册，面向**使用者**讲「怎么用」）+ `development/`（开发指南，面向**二开者**讲「怎么扩展」，含项目结构 structure）+ `reference/`（环境变量/常见问题）。
-- **功能手册与开发指南分家**：同一能力（如数据权限、多租户）分两篇——`manual/` 讲页面操作与配置，`development/` 讲源码扩展点，互不重复。
-- **Root Folder**：`docs/meta.json` 通过 `pages` 中的 `---分组---` 与 `...目录` 声明顶部分组（介绍 / 开发指南 / 功能手册 / 参考）与页面顺序，构成官网侧边栏顶部的项目切换器；每个目录含 `meta.json` 声明页面顺序。
-
-### frontmatter 与命名
-
-- 每个 `.mdx` 顶部含 `title` 与 `description`（一句话说明本页解决什么问题）；`title` 用**纯中文**，技术术语保留英文原文。
-- 链接策略：**统一使用相对链接**，不写 `/docs/admin/...`、`/docs/starter/...` 这类绝对路径（GitHub 裸看也能跳转）。
-
-### 内容与准确性
-
-- **事实源优先级**：admin 源码（类名/默认值/枚举/表结构/报错串）> continew-starter 源码 > 上游官方文档。类名、配置键、默认值、URL 前缀、权限码必须以源码为准；示例场景去业务化（不贴演示站业务数据）。
-- **配置项归 starter，配置值归 admin**：框架级配置项（`continew-starter.*`）的定义以 ContiNew Starter 文档为准；admin 文档只写 admin 给这些键填的具体值与环境变量注入方式。
-- 版本号给**具体值**（如 4.2.0、ContiNew Starter 2.17.0）。
-- **文档-代码同步**：修改某功能代码（尤其接口、配置、行为）时，**必须在同一 PR 中同步更新对应文档**；纯文档改动无需跑 `./mvnw verify` 门禁。
-
-### 写作风格（活人感 · 硬禁令）
-
-- 不用破折号 `——`（改分句、括号或另起一句）；不用提示性冒号（「说明：」「通用模式：」，代码块与配置键除外）。
-- 不写翻案腔（「不是 A 而是 B」「值得注意的是」「说白了」「先说结论」）；不写商业黑话（赋能、一站式、无缝、极致、助力、综上所述）。
-- 不把动词名词化；不在末段摘要全文；每个判断后面跟依据（类名/配置键/默认值/报错串/真实用法）。
+- **目录分工**：`manual/` 是功能手册，面向使用者讲「怎么用」；`development/` 是开发指南，面向二开者讲「怎么扩展」；`reference/` 是参考资料（环境变量、常见问题）。同一能力分两篇，互不重复。
+- **frontmatter**：每个 `.mdx` 顶部包含 `title` 与 `description`；`title` 用纯中文，技术术语保留英文原文。
+- **链接**：统一使用相对链接，不写 `/docs/admin/...` 这类绝对路径。
+- **事实源优先级**：admin 源码 > continew-starter 源码 > 上游官方文档。类名、配置键、默认值、URL 前缀、权限码必须以源码为准。
+- **配置项归 starter，配置值归 admin**：框架级配置项（`continew-starter.*`）的定义以 ContiNew Starter 文档为准，admin 文档只写填入的具体值与环境变量注入方式。
+- **版本号**：写具体值（如 4.2.0、ContiNew Starter 2.17.0）。
+- **文档与代码同步**：修改功能代码（尤其是接口、配置、行为）时，必须在同一 PR 中同步更新对应文档。

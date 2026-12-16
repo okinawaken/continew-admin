@@ -1,18 +1,3 @@
-/*
- * Copyright (c) 2022-present Charles7c Authors. All Rights Reserved.
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *     http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 
 package top.continew.admin.controller;
 
@@ -176,7 +161,8 @@ public class CaptchaController {
         @RateLimiter(name = CacheConstants.CAPTCHA_KEY_PREFIX, key = "#email", rate = 30,
             interval = 1, unit = TimeUnit.MINUTES, type = LimitType.IP,
             message = "获取验证码操作太频繁，请稍后再试")})
-    public R getMailCaptcha(@NotBlank(message = "邮箱不能为空") @Email(message = "邮箱格式不正确") String email,
+    public R<?> getMailCaptcha(
+        @NotBlank(message = "邮箱不能为空") @Email(message = "邮箱格式不正确") String email,
         CaptchaVO captchaReq) throws MessagingException {
         // 行为验证码校验
         CaptchaService behaviorCaptchaService = SpringUtil.getBean(CaptchaService.class);
@@ -234,7 +220,7 @@ public class CaptchaController {
         @RateLimiter(name = CacheConstants.CAPTCHA_KEY_PREFIX, key = "#phone", rate = 30,
             interval = 1, unit = TimeUnit.MINUTES, type = LimitType.IP,
             message = "获取验证码操作太频繁，请稍后再试")})
-    public R getSmsCaptcha(@NotBlank(message = "手机号不能为空") @Mobile String phone,
+    public R<?> getSmsCaptcha(@NotBlank(message = "手机号不能为空") @Mobile String phone,
         CaptchaVO captchaReq) {
         // 行为验证码校验
         CaptchaService behaviorCaptchaService = SpringUtil.getBean(CaptchaService.class);

@@ -1,4 +1,4 @@
--- liquibase formatted sql
+-- liquibase formatted SQL
 
 -- changeset admin:1
 -- comment 初始化代码生成插件数据表

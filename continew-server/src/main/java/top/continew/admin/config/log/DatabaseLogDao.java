@@ -1,18 +1,3 @@
-/*
- * Copyright (c) 2022-present Charles7c Authors. All Rights Reserved.
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *     http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 
 package top.continew.admin.config.log;
 
@@ -149,7 +134,7 @@ public class DatabaseLogDao implements LogDao {
         logDO.setStatus(statusCode >= HttpStatus.HTTP_BAD_REQUEST ? LogStatusEnum.FAILURE
             : LogStatusEnum.SUCCESS);
         if (StrUtil.isNotBlank(responseBody)) {
-            R result = JSONUtil.toBean(responseBody, R.class);
+            R<?> result = JSONUtil.toBean(responseBody, R.class);
             if (!result.isSuccess()) {
                 logDO.setStatus(LogStatusEnum.FAILURE);
                 logDO.setErrorMsg(result.getMsg());
@@ -169,7 +154,7 @@ public class DatabaseLogDao implements LogDao {
         // 解析退出接口信息
         String responseBody = logResponse == null ? null : logResponse.getBody();
         if (AuthConstants.LOGOUT_URI.equals(requestUri) && StrUtil.isNotBlank(responseBody)) {
-            R result = JSONUtil.toBean(responseBody, R.class);
+            R<?> result = JSONUtil.toBean(responseBody, R.class);
             Long userId = Convert.toLong(result.getData(), null);
             if (userId != null && userId > 0) {
                 logDO.setCreateUser(userId);
