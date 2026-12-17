@@ -12,5 +12,5 @@
     <artifactId>continew-plugin-tenant</artifactId>
 
     <name>${project.artifactId}</name>
-    <description>租户插件</description>
+    <description>租户插件（多租户 SaaS 数据隔离）</description>
 </project>

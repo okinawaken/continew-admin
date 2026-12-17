@@ -12,7 +12,7 @@
     <artifactId>continew-server</artifactId>
 
     <name>${project.artifactId}</name>
-    <description>API 及打包部署模块</description>
+    <description>服务模块（启动类、通用 Controller 及打包部署入口）</description>
 
     <dependencies>
         <!-- 系统管理模块 -->

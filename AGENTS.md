@@ -77,7 +77,7 @@ Maven 多模块工程，根 `pom.xml` 通过 `flatten-maven-plugin` 统一管理
 ./mvnw clean                               # 清理所有 target 目录及 flatten 生成的 .flattened-pom.xml
 ```
 
-运行时配置位于 `continew-server/src/main/resources/config/application.yml`，通过环境变量注入，变量清单见 [`docs/reference/environment.mdx`](docs/reference/environment.mdx)。项目不区分环境，只有这一套按生产标准编写的配置。
+运行时配置位于 `continew-server/src/main/resources/config/application.yml`，通过环境变量注入。项目不区分环境，只有这一套按生产标准编写的配置。
 
 ## 代码风格
 
@@ -119,15 +119,3 @@ Maven 多模块工程，根 `pom.xml` 通过 `flatten-maven-plugin` 统一管理
 
 - PR 一律以 `main` 为目标分支，请基于 `main` 创建特性分支（如 `feat/new-feature`），不要直接在 `main` 上提交改动。
 - 提交格式遵循 [Conventional Commits 1.0.0](https://www.conventionalcommits.org/zh-hans/v1.0.0/)：`<类型>[可选作用域]: <描述>`，破坏性变更在类型或作用域后追加 `!`，如 `feat(system): 新增 xxx`。
-
-## 文档（docs/）
-
-`docs/` 是 ContiNew Admin 文档的**权威源**，编写或更新文档时在此目录工作。
-
-- **目录分工**：`manual/` 是功能手册，面向使用者讲「怎么用」；`development/` 是开发指南，面向二开者讲「怎么扩展」；`reference/` 是参考资料（环境变量、常见问题）。同一能力分两篇，互不重复。
-- **frontmatter**：每个 `.mdx` 顶部包含 `title` 与 `description`；`title` 用纯中文，技术术语保留英文原文。
-- **链接**：统一使用相对链接，不写 `/docs/admin/...` 这类绝对路径。
-- **事实源优先级**：admin 源码 > continew-starter 源码 > 上游官方文档。类名、配置键、默认值、URL 前缀、权限码必须以源码为准。
-- **配置项归 starter，配置值归 admin**：框架级配置项（`continew-starter.*`）的定义以 ContiNew Starter 文档为准，admin 文档只写填入的具体值与环境变量注入方式。
-- **版本号**：写具体值（如 4.2.0、ContiNew Starter 2.17.0）。
-- **文档与代码同步**：修改功能代码（尤其是接口、配置、行为）时，必须在同一 PR 中同步更新对应文档。

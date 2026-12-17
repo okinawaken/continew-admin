@@ -12,7 +12,7 @@
     <artifactId>continew-extension-schedule-server</artifactId>
 
     <name>${project.artifactId}</name>
-    <description>任务调度服务端</description>
+    <description>任务调度服务端（Snail Job 服务端，可独立部署）</description>
 
     <properties>
         <!-- 锁定与 SnailJob 服务端一致的 MyBatis Plus 版本 -->

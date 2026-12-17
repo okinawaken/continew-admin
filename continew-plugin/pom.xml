@@ -13,7 +13,7 @@
     <packaging>pom</packaging>
 
     <name>${project.artifactId}</name>
-    <description>插件模块（存放能力开放、租户等扩展模块）</description>
+    <description>插件模块（独立可插拔插件：能力开放、租户、任务调度、代码生成器）</description>
 
     <modules>
         <module>continew-plugin-open</module>

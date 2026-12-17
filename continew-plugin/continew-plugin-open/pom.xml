@@ -12,5 +12,5 @@
     <artifactId>continew-plugin-open</artifactId>
 
     <name>${project.artifactId}</name>
-    <description>能力开放插件（包括应用管理、API开放授权、API开发等）</description>
+    <description>能力开放插件（应用管理、API 开放授权、API 开发等）</description>
 </project>

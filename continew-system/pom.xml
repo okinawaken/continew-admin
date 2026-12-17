@@ -12,7 +12,7 @@
     <artifactId>continew-system</artifactId>
 
     <name>${project.artifactId}</name>
-    <description>系统管理模块（存放系统管理相关业务功能，例如：部门管理、角色管理、用户管理等）</description>
+    <description>系统管理模块（系统认证及部门、角色、用户、菜单等核心业务）</description>
 
     <dependencies>
         <!-- 公共模块 -->

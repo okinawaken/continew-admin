@@ -33,56 +33,56 @@
     <!-- 全局依赖版本管理 -->
     <dependencyManagement>
         <dependencies>
-            <!-- API 模块（存放 Controller 层代码，打包部署的模块） -->
+            <!-- 服务模块（启动类、通用 Controller 及打包部署入口） -->
             <dependency>
                 <groupId>${project.groupId}</groupId>
                 <artifactId>continew-server</artifactId>
                 <version>${revision}</version>
             </dependency>
 
-            <!-- 系统管理模块（存放系统管理模块相关功能，例如：部门管理、角色管理、用户管理等） -->
+            <!-- 系统管理模块（系统认证及部门、角色、用户、菜单等核心业务） -->
             <dependency>
                 <groupId>${project.groupId}</groupId>
                 <artifactId>continew-system</artifactId>
                 <version>${revision}</version>
             </dependency>
 
-            <!-- 公共模块（存放公共工具类，公共配置等） -->
+            <!-- 公共模块（公共基类、工具类与公共配置） -->
             <dependency>
                 <groupId>${project.groupId}</groupId>
                 <artifactId>continew-common</artifactId>
                 <version>${revision}</version>
             </dependency>
 
-            <!-- 能力开放插件（后续会改造为独立插件） -->
+            <!-- 能力开放插件（应用管理、API 开放授权等） -->
             <dependency>
                 <groupId>${project.groupId}</groupId>
                 <artifactId>continew-plugin-open</artifactId>
                 <version>${revision}</version>
             </dependency>
 
-            <!-- 租户插件（后续会改造为独立插件） -->
+            <!-- 租户插件（多租户 SaaS 数据隔离） -->
             <dependency>
                 <groupId>${project.groupId}</groupId>
                 <artifactId>continew-plugin-tenant</artifactId>
                 <version>${revision}</version>
             </dependency>
 
-            <!-- 任务调度插件（后续会改造为独立插件） -->
+            <!-- 任务调度插件（对接 Snail Job） -->
             <dependency>
                 <groupId>${project.groupId}</groupId>
                 <artifactId>continew-plugin-schedule</artifactId>
                 <version>${revision}</version>
             </dependency>
 
-            <!-- 代码生成器插件（后续会改造为独立插件） -->
+            <!-- 代码生成器插件 -->
             <dependency>
                 <groupId>${project.groupId}</groupId>
                 <artifactId>continew-plugin-generator</artifactId>
                 <version>${revision}</version>
             </dependency>
 
-            <!-- 任务调度服务端（独立部署的扩展服务） -->
+            <!-- 任务调度服务端（Snail Job 服务端，可独立部署） -->
             <dependency>
                 <groupId>${project.groupId}</groupId>
                 <artifactId>continew-extension-schedule-server</artifactId>
